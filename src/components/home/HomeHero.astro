@@ -19,12 +19,8 @@ const siteName = t(locale, 'site.name');
     class="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16"
   >
     <div class="min-w-0">
-      <p class="eyebrow flex items-center gap-2.5 text-body-mid">
-        <span class="inline-block size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
-        {t(locale, 'home.eyebrow')}
-      </p>
       <h1
-        class="mt-5 max-w-[15ch] text-[42px] font-medium leading-[1.02] tracking-[-0.035em] text-ink sm:text-[60px] sm:leading-[0.98]"
+        class="max-w-[15ch] text-[42px] font-medium leading-[1.02] tracking-[-0.035em] text-ink sm:text-[60px] sm:leading-[0.98]"
       >
         {t(locale, 'home.title')}
       </h1>
@@ -48,15 +44,11 @@ const siteName = t(locale, 'site.name');
     <div class="min-w-0">
       <div class="overflow-hidden rounded-[12px] bg-code-surface shadow-[var(--shadow-2)]">
         <div
-          class="flex items-center justify-between gap-4 border-b border-code-line px-4 py-3 sm:px-5"
+          class="flex items-center gap-3 border-b border-code-line px-4 py-3 sm:px-5"
         >
           <span class="font-mono text-[12px] uppercase tracking-[0.12em] text-code-mute">json</span>
-          <span
-            class="inline-flex items-center gap-2 rounded-full border border-code-line px-2.5 py-1 font-mono text-[11px] leading-none text-code-text"
-          >
-            <span class="size-1.5 rounded-full bg-code-key" aria-hidden="true"></span>
-            {badge}
-          </span>
+          <span class="h-4 w-px bg-code-line" aria-hidden="true"></span>
+          <span class="font-mono text-[11px] leading-none text-code-text">{badge}</span>
         </div>
         <pre
           tabindex="0"
