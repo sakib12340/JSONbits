@@ -187,7 +187,7 @@ Google's technical requirements are basic: Googlebot isn't blocked, the page wor
 - [x] [MIN] Open Graph + Twitter card tags on every page — evidence: python over 196 pages: every page has ≥4 `og:` and ≥3 `twitter:` tags
 - [ ] [PRO] Per-category OG images (1200×630)
 - [ ] [PRO] Content validator in the build enforces all the above
-- [ ] [PRO] Favicon set (SVG + PNG + Apple touch icon) and web manifest (decide PWA separately; see Z notes)
+- [x] [PRO] Favicon set (SVG + PNG + Apple touch icon) and web manifest (decide PWA separately; see Z notes) — evidence: all 7 assets copied to `public/` and return 200; head tags verified in built HTML; `site.webmanifest` has 192/512 maskable icons; full PWA/service-worker deliberately not enabled
 
 ## P: PERFORMANCE
 - [x] [MIN] Entry JS tiny; editor, worker, and heavy libraries lazy-loaded per tool — evidence: home initial scripts total 5,970 bytes (~2 KB gzip); editor 348 KB and worker 279 KB are lazy chunks; converter libs behind `import()`

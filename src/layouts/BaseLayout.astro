@@ -55,7 +55,12 @@ const meta = localeMeta[locale];
       })();
     </script>
     <SEOHead title={title} description={description} locale={locale} path={path} type={type} noindex={noindex} alternateLocales={alternateLocales} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="JSON Bits" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <slot name="head" />
   </head>
