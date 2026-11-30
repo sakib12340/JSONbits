@@ -69,6 +69,7 @@ The Phase 2 shell was re-skinned from `D:\DESIGN.md`, a Zapier-inspired warm-pro
 - `favicon.svg` is a true 763-byte vector; PNG/ICO variants are generated from that same source, so every size matches. The web manifest uses the same dark colors.
 - Chosen over the earlier cream/teal and near-black/white variants because it reads on both light and dark browser tabs while using colors that already exist in the palette.
 - The tile uses a full-square `#0A0F0E` base with a slightly inset `#141A18` rounded panel. This gives a modern rounded silhouette without transparent corners, which browsers otherwise paint white in the tab strip.
+- The header/footer `BrandMark` now uses the same code glyph (without the tile), colored by `--primary` so it switches from deep teal `#2E4B46` in light mode to light teal `#82B7AB` in dark mode.
 
 ## Tool scope and priority
 
