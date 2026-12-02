@@ -60,7 +60,7 @@ ok('title checks done');
 
 // 3. Description length (140–155) in content collections
 console.log('Description length (140–155)');
-for (const collection of ['tools', 'hubs', 'guides']) {
+for (const collection of ['tools', 'hubs', 'guides', 'faq']) {
   const base = join(root, 'src/content', collection);
   if (!existsSync(base)) continue;
   for (const locale of locales) {
@@ -97,7 +97,7 @@ const registryIds = new Set([...registry.matchAll(/id:\s*'([^']+)'/g)].map((m) =
 const seenToolIds = new Map();
 const seenGuideSlugs = new Map();
 let contentIssues = 0;
-for (const collection of ['tools', 'guides']) {
+for (const collection of ['tools', 'guides', 'faq']) {
   for (const locale of locales) {
     const dir = join(root, 'src/content', collection, locale);
     if (!existsSync(dir)) continue;
@@ -105,13 +105,16 @@ for (const collection of ['tools', 'guides']) {
       const raw = readFileSync(join(dir, file), 'utf8');
       const parts = raw.split('---');
       const fm = parts.length >= 3 ? parseYaml(parts[1]) : {};
-      const id = collection === 'tools' ? fm.toolId : fm.slug;
+      const id = collection === 'tools' ? fm.toolId : collection === 'faq' ? fm.title : fm.slug;
       const key = `${locale}:${id}`;
       const seen = collection === 'tools' ? seenToolIds : seenGuideSlugs;
       if (seen.has(key)) fail(`${collection}/${locale}/${file}: duplicate ${id}`);
       else seen.set(key, file);
       const words = `${JSON.stringify(fm)} ${parts.slice(2).join('---')}`.trim().split(/\s+/).length;
       if (words < 350) fail(`${collection}/${locale}/${file}: ${words} words (<350)`);
+      if (collection === 'faq' && (!Array.isArray(fm.faq) || fm.faq.length < 4)) {
+        fail(`${collection}/${locale}/${file}: fewer than 4 FAQ entries`);
+      }
       if (collection === 'tools') {
         for (const rel of fm.related ?? []) {
           if (!registryIds.has(rel)) fail(`${collection}/${locale}/${file}: related id "${rel}" not in registry`);

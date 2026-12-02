@@ -7,6 +7,7 @@ import LearnIndex from '../components/learn/LearnIndex.astro';
 import GuideArticle from '../components/learn/GuideArticle.astro';
 import PrivacyPage from '../components/page/PrivacyPage.astro';
 import TermsPage from '../components/page/TermsPage.astro';
+import FaqPage from '../components/page/FaqPage.astro';
 import HomeHero from '../components/home/HomeHero.astro';
 import PrivacyStrip from '../components/home/PrivacyStrip.astro';
 import ToolGrid from '../components/home/ToolGrid.astro';
@@ -15,7 +16,7 @@ import { tools } from '../tools/registry';
 import { categoryHubs } from '../lib/categories';
 import { t } from '../i18n/t';
 
-type PageKind = 'home' | 'tool' | 'hub' | 'learn' | 'guide' | 'privacy' | 'terms';
+type PageKind = 'home' | 'tool' | 'hub' | 'learn' | 'guide' | 'privacy' | 'terms' | 'faq';
 
 export async function getStaticPaths() {
   const availableCategories = new Set(
@@ -107,6 +108,17 @@ export async function getStaticPaths() {
     })),
   );
 
+  const faqPages = locales.map((locale) => ({
+    params: { slug: localized(locale, 'faq') },
+    props: {
+      locale,
+      page: 'faq' as PageKind,
+      toolId: null,
+      hubSlug: null,
+      guideSlug: null,
+    },
+  }));
+
   const privacyPages = locales.map((locale) => ({
     params: { slug: localized(locale, 'privacy') },
     props: {
@@ -135,6 +147,7 @@ export async function getStaticPaths() {
     ...hubPages,
     ...learnPages,
     ...guidePages,
+    ...faqPages,
     ...privacyPages,
     ...termsPages,
   ];
@@ -169,6 +182,7 @@ const homeDescription = t(locale, 'home.metaDescription');
 {page === 'guide' && guideSlug && <GuideArticle locale={locale} slug={guideSlug} />}
 {page === 'privacy' && <PrivacyPage locale={locale} />}
 {page === 'terms' && <TermsPage locale={locale} />}
+{page === 'faq' && <FaqPage locale={locale} />}
 
 {page === 'home' && <script>import '../lib/home-search';</script>}
 {page === 'tool' && <script>import '../lib/tool-boot';</script>}

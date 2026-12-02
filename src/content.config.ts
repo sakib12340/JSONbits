@@ -64,4 +64,14 @@ const hubs = defineCollection({
   }),
 });
 
-export const collections = { tools, guides, hubs };
+const faq = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/faq' }),
+  schema: z.object({
+    locale,
+    title: z.string(),
+    description: metaDescription,
+    faq: z.array(faqEntry).min(4),
+  }),
+});
+
+export const collections = { tools, guides, hubs, faq };

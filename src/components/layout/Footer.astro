@@ -42,6 +42,12 @@ const year = new Date().getFullYear();
             {t(locale, 'footer.learn')}
           </a>
           <a
+            href={localePath(locale, '/faq')}
+            class="inline-flex min-h-11 items-center text-[14px] font-medium text-ink hover:underline hover:underline-offset-4"
+          >
+            {t(locale, 'footer.faq')}
+          </a>
+          <a
             href={localePath(locale, '/privacy')}
             class="inline-flex min-h-11 items-center text-[14px] font-medium text-ink hover:underline hover:underline-offset-4"
           >

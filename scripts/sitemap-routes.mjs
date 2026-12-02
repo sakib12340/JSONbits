@@ -22,6 +22,7 @@ const collectionByKind = {
   tool: 'tools',
   hub: 'hubs',
   guide: 'guides',
+  faq: 'faq',
 };
 
 function hasCopy(kind, locale, slug) {
@@ -39,6 +40,7 @@ function splitPath(pathname) {
   if (!rest) kind = 'home';
   else if (rest === 'learn') kind = 'learn';
   else if (rest === 'privacy') kind = 'privacy';
+  else if (rest === 'faq') kind = 'faq';
   else if (rest.startsWith('learn/')) {
     kind = 'guide';
     slug = rest.slice('learn/'.length);
@@ -49,7 +51,7 @@ function splitPath(pathname) {
 }
 
 function translatedLocales(kind, slug) {
-  if (kind !== 'tool' && kind !== 'hub' && kind !== 'guide') return locales;
+  if (kind !== 'tool' && kind !== 'hub' && kind !== 'guide' && kind !== 'faq') return locales;
   return locales.filter((locale) => hasCopy(kind, locale, slug));
 }
 

@@ -1,0 +1,68 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../seo/JsonLd.astro';
+import type { Locale } from '../../i18n/config';
+import { getFaqCopy, getFaqLocales } from '../../lib/content';
+import { breadcrumbSchema, faqSchema } from '../../lib/schema';
+import { localeUrl, SITE_NAME } from '../../lib/site';
+import { t } from '../../i18n/t';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = await getFaqCopy(locale);
+const translatedLocales = await getFaqLocales();
+const isFallback = copy.data.locale !== locale;
+const { Content } = await render(copy);
+const contentLang = copy.data.locale;
+const url = localeUrl(locale, '/faq');
+
+const structuredData = [
+  faqSchema(copy.data.faq),
+  breadcrumbSchema([
+    { name: SITE_NAME, url: localeUrl(locale, '/') },
+    { name: copy.data.title.split(':')[0], url },
+  ]),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.data.title}
+  description={copy.data.description}
+  path="/faq"
+  noindex={isFallback}
+  alternateLocales={translatedLocales}
+>
+  <JsonLd slot="head" data={structuredData} />
+
+  <div class="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14">
+    <h1
+      class="text-[32px] font-medium leading-[1.05] tracking-[-0.03em] text-ink sm:text-[44px]"
+      lang={contentLang}
+    >
+      {copy.data.title}
+    </h1>
+
+    <div class="md-body mt-8" lang={contentLang}>
+      <Content />
+    </div>
+
+    <h2 class="article-heading">{copy.data.title.split(':')[0]}</h2>
+    <div class="faq-list" lang={contentLang}>
+      {copy.data.faq.map((entry) => (
+        <details class="faq-item">
+          <summary>{entry.q}</summary>
+          <p>{entry.a}</p>
+        </details>
+      ))}
+    </div>
+
+    <p class="mt-12 border-t border-line pt-6 text-[13px] leading-[22px] text-body-mid">
+      {t(locale, 'article.privacy')}
+    </p>
+  </div>
+</BaseLayout>

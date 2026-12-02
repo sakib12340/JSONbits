@@ -5,6 +5,7 @@ import type { ToolCategory } from '../tools/types';
 export type ToolCopy = CollectionEntry<'tools'>;
 export type GuideCopy = CollectionEntry<'guides'>;
 export type HubCopy = CollectionEntry<'hubs'>;
+export type FaqCopy = CollectionEntry<'faq'>;
 
 /** Prefer the requested locale, then fall back to English until Phase 7. */
 function pickLocalized<T extends { data: { locale: Locale } }>(
@@ -38,6 +39,14 @@ export async function getGuideCopy(locale: Locale, slug: string): Promise<GuideC
   const copy = pickLocalized(entries, locale);
 
   if (!copy) throw new Error(`Missing guide "${slug}"`);
+  return copy;
+}
+
+export async function getFaqCopy(locale: Locale): Promise<FaqCopy> {
+  const entries = await getCollection('faq');
+  const copy = pickLocalized(entries, locale);
+
+  if (!copy) throw new Error('Missing FAQ content');
   return copy;
 }
 
@@ -76,5 +85,11 @@ export async function getHubLocales(category: ToolCategory): Promise<Locale[]> {
 /** Locales with genuine copy for this guide. */
 export async function getGuideLocales(slug: string): Promise<Locale[]> {
   const entries = await getCollection('guides', (entry) => entry.data.slug === slug);
+  return orderedLocales(new Set(entries.map((entry) => entry.data.locale)));
+}
+
+/** Locales with genuine FAQ copy. Fallback pages are not included. */
+export async function getFaqLocales(): Promise<Locale[]> {
+  const entries = await getCollection('faq');
   return orderedLocales(new Set(entries.map((entry) => entry.data.locale)));
 }

@@ -16,14 +16,21 @@ const { locale, langPath } = Astro.props;
 const home = localePath(locale, '/');
 const toolsHref = `${home}#tools`;
 const learnHref = localePath(locale, '/learn');
+const faqHref = localePath(locale, '/faq');
 const privacyHref = localePath(locale, '/privacy');
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-canvas">
   <div class="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-1.5 sm:px-6">
-    <a href={home} class="flex min-h-11 items-center gap-2.5 rounded-[8px] text-ink">
+    <a
+      href={home}
+      class="flex min-h-11 shrink-0 items-center gap-0 rounded-[8px] text-ink sm:gap-2.5"
+      aria-label={t(locale, 'site.name')}
+    >
       <BrandMark class="size-7 text-primary" />
-      <span class="text-[17px] font-semibold tracking-[-0.015em]">{t(locale, 'site.name')}</span>
+      <span class="sr-only text-[17px] font-semibold tracking-[-0.015em] sm:not-sr-only">
+        {t(locale, 'site.name')}
+      </span>
     </a>
 
     <nav class="flex items-center gap-1">
@@ -92,6 +99,13 @@ const privacyHref = localePath(locale, '/privacy');
         data-mobile-menu-link
       >
         {t(locale, 'footer.learn')}
+      </a>
+      <a
+        href={faqHref}
+        class="flex min-h-11 items-center rounded-[8px] px-3 text-[15px] font-medium text-ink hover:bg-cream"
+        data-mobile-menu-link
+      >
+        {t(locale, 'footer.faq')}
       </a>
       <a
         href={privacyHref}
