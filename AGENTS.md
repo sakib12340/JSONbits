@@ -19,7 +19,7 @@ You are a senior front-end engineer building a production website with me, step 
 
 ## 1. PRODUCT
 
-A fast, private, ad-light website of JSON tools. 100% client-side: user data NEVER leaves the browser (no uploads, no analytics that read inputs, no server, no API calls). Static site on Cloudflare Pages free tier, custom .com. No accounts, no paywalls. Monetization later: non-intrusive Google Ads after SEO traffic exists (design for it, don't ship it now).
+A fast, private, ad-light website of JSON tools. 100% client-side: user data NEVER leaves the browser (no uploads, no analytics that read inputs, no server, no API calls). Static site on Cloudflare Workers Static Assets free tier, custom .com. No accounts, no paywalls. Monetization later: non-intrusive Google Ads after SEO traffic exists (design for it, don't ship it now).
 
 Competitive edge (these are requirements, not nice-to-haves):
 - Instant, never freezes, never crashes on large files (50MB+ handled gracefully).
@@ -46,7 +46,7 @@ Competitive edge (these are requirements, not nice-to-haves):
 ├─ astro.config.mjs            # i18n, sitemap, site URL, vite worker config
 ├─ docs/DECISIONS.md           # output of Phase 0
 ├─ public/
-│  ├─ _headers                 # security + cache headers (Cloudflare Pages)
+│  ├─ _headers                 # security + cache headers (Cloudflare Workers Static Assets)
 │  ├─ robots.txt  favicon.svg  og-default.png
 └─ src/
    ├─ pages/
@@ -169,7 +169,7 @@ Skip link; landmarks (`header/nav/main/footer`); visible focus rings; full keybo
 - **Phase 7 — i18n content.** Translate UI strings and Tier 1 content; verify hreflang.
 - **Phase 8 — Audit.** Run `web-design-guidelines` review; a11y pass; Lighthouse/CWV; large-file stress test (generate 10MB / 50MB JSON, prove no UI freeze); fix findings.
 - **Phase 9 — Architecture review.** Run `improve-codebase-architecture`; propose refactors; apply only the ones I approve.
-- **Phase 10 — Tier 3 tools, then deploy.** Cloudflare Pages settings (build command, output dir `dist`, env vars), custom domain, post-deploy checklist.
+- **Phase 10 — Tier 3 tools, then deploy.** Cloudflare Workers Static Assets via `wrangler.jsonc` and `npx wrangler deploy` (build command `pnpm build`, assets dir `dist`, `html_handling: 'drop-trailing-slash'`), custom domain, `www` redirect, post-deploy checklist.
 
 ## 13. DEFINITION OF DONE (every phase)
 

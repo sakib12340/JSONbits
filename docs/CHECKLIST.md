@@ -1,5 +1,5 @@
 # {{SITE_NAME}}: A–Z Website Checklist
-Client-side static site · Astro + Tailwind · Cloudflare Pages · .com · SEO on all search engines · AdSense
+Client-side static site · Astro + Tailwind · Cloudflare Workers Static Assets · .com · SEO on all search engines · AdSense
 
 ---
 
@@ -45,12 +45,12 @@ Client-side static site · Astro + Tailwind · Cloudflare Pages · .com · SEO o
 - [ ] [MIN] Clean clone → `pnpm install --frozen-lockfile && pnpm astro check && pnpm build` passes
 - [ ] [MIN] `.env.example` documents every variable (`PUBLIC_SITE_URL`, `PUBLIC_ADS_ENABLED`, …)
 - [ ] [MIN] `site` in `astro.config` is the final `https://yourdomain.com` (canonicals and sitemap depend on it)
-- [ ] [MIN] 👤 Cloudflare Pages project created: build command `pnpm build`, output dir `dist`, `NODE_VERSION` set
-- [ ] [MIN] Production branch = `main`; preview deployments are `noindex`
+- [x] [MIN] Cloudflare Worker `jsonbits` deployed from `wrangler.jsonc`: assets dir `./dist`, build command `pnpm build`, `html_handling: 'drop-trailing-slash'` — evidence: `npx wrangler deploy` → `Uploaded jsonbits`, version `a6a7bc12-b6ba-4a19-8c4c-ed17f88713be`; live URLs return 200
+- [~] [MIN] Production branch / preview deployments — N/A: Workers Static Assets deploys via `npx wrangler deploy`; no Git-based branch previews are configured
 - [ ] [PRO] CI (GitHub Actions): install, check, tests, build, content validator, CSP hash check, Lighthouse CI
 - [ ] [PRO] Dependency updates automated (Dependabot/Renovate); `pnpm audit` in CI
-- [ ] [PRO] Post-deploy smoke test: key URLs return 200, security headers present, sitemap reachable
-- [ ] [PRO] Release tags + changelog; rollback tested via Cloudflare deployments
+- [x] [PRO] Post-deploy smoke test: key URLs return 200, security headers present, sitemap reachable — evidence: `curl -sI` on `/`, `/json-formatter`, `/faq`, `/es/json-formatter`, `/sitemap-index.xml` → `200`; live CSP and security headers present; 0 console errors and 0 third-party requests
+- [ ] [PRO] Release tags + changelog; rollback tested via `wrangler deployments` versions
 
 ## C: CONTENT (tool pages, hubs, guides)
 - [ ] [MIN] Every tool page: H1, short value statement, tool above the fold, how-to (3 steps), input/output example, FAQ (4–6), related tools
@@ -65,9 +65,10 @@ Client-side static site · Astro + Tailwind · Cloudflare Pages · .com · SEO o
 
 ## D: DOMAIN, DNS & CLOUDFLARE SETTINGS
 - [ ] [MIN] 👤 `.com` registered in YOUR name with auto-renew on; registrar account has 2FA
-- [ ] [MIN] 👤 Custom domain attached to the Pages project; HTTPS certificate active
-- [ ] [MIN] One canonical host (www or non-www); the other 301-redirects to it; `http` → `https`
-- [ ] [MIN] `*.pages.dev` host sends `X-Robots-Tag: noindex` (so it isn't indexed as a duplicate); check Cloudflare docs for the exact `_headers` pattern
+- [x] [MIN] Custom domain attached to the Worker; HTTPS certificate active — evidence: `curl -sI https://jsonbits.com` → `200`, `Server: cloudflare`, CSP header present
+- [x] [MIN] One canonical host: `https://jsonbits.com`; `www` 301-redirects to apex with path and query preserved — evidence: `https://www.jsonbits.com/json-formatter` → `301 Location: https://jsonbits.com/json-formatter`; `https://www.jsonbits.com/faq?x=1` → `301 Location: https://jsonbits.com/faq?x=1`
+- [ ] [MIN] Verify `http` → `https` redirect separately if needed; Cloudflare Always Use HTTPS should handle it
+- [~] [MIN] `*.pages.dev` noindex rule — N/A: deployment is Workers Static Assets, not Pages; `workers.dev` exists but canonical URLs point to `jsonbits.com`
 - [ ] [MIN] 👤 Cloudflare "Always Use HTTPS" on; minimum TLS 1.2
 - [ ] [MIN] 👤 Cloudflare Web Analytics auto-injection OFF (conflicts with CSP and the "no trackers" claim)
 - [ ] [MIN] 👤 Rocket Loader and Email Address Obfuscation OFF (they inject scripts and break the CSP hash)
@@ -115,7 +116,7 @@ Google's technical requirements are basic: Googlebot isn't blocked, the page wor
 - [x] [MIN] CSP: `default-src 'self'`; `connect-src 'none'`; inline theme-script allowed by hash — evidence: `public/_headers` carries the CSP; `pnpm validate` → CSP hash matches `sha256-CtQmZyoMJ13kQnOdERJ7npj7WO9CaNmDLCSuzqixowU=`
 - [x] [MIN] `X-Content-Type-Options: nosniff`; `Referrer-Policy: strict-origin-when-cross-origin`; `Permissions-Policy` restricting unused APIs — evidence: all three present in `public/_headers`
 - [x] [MIN] Clickjacking protection (`frame-ancestors 'none'` in CSP) — evidence: `public/_headers` CSP includes `frame-ancestors 'none'` plus `X-Frame-Options: DENY`
-- [!] [MIN] Verify with `curl -I` on the live URL that headers are actually served — blocked: no live Cloudflare deployment yet; `_headers` file verified locally
+- [x] [MIN] Verify with `curl -I` on the live URL that headers are actually served — evidence: `curl -sI https://jsonbits.com` returns strict CSP with `connect-src 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options: DENY`, COOP/CORP
 - [x] [MIN] No secrets, keys, or `.env` values in the repo or build output — evidence: grep for key/secret/token/password in `src` + `public` found only JWT UI copy, no credentials
 - [x] [PRO] Build-time check compares the inline-script hash to the CSP — evidence: `scripts/validate.mjs` recomputes SHA-256 of the inline theme script and compares to `_headers`
 - [~] [PRO] Cross-origin isolation headers only if actually needed; documented CSP changes for ads — N/A: no SharedArrayBuffer/cross-origin isolation needed; ad-time CSP changes are documented in `docs/DECISIONS.md`

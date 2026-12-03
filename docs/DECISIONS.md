@@ -1,7 +1,7 @@
 # Decisions — JSON Bits
 
-Last updated: 2026-11-22
-Status: Feature Pack 2 complete. Phases 1–8 are complete: repair-review UI, JSONPath extract modes, the JWT decoder, the two inference tools (JSON Schema and Zod), the four JSON Lines tools, the command palette plus a JSONPath guide, full localization of the new content, and the final audit are shipped. There are now 24 tools and 6 guides, all with localized articles in five locales. Cloudflare Pages settings are documented below and awaiting deploy approval.
+Last updated: 2026-12-03
+Status: Feature Pack 2 complete and live. Phases 1–8 are complete: repair-review UI, JSONPath extract modes, the JWT decoder, the two inference tools (JSON Schema and Zod), the four JSON Lines tools, the command palette plus a JSONPath guide, full localization of the new content, and the final audit are shipped. There are now 24 tools and 6 guides, all with localized articles in five locales. The site is deployed on Cloudflare Workers Static Assets; deployment settings and verification are documented below.
 
 ## Feature Pack 2 — Phases 1–3
 
@@ -26,7 +26,7 @@ Status: Feature Pack 2 complete. Phases 1–8 are complete: repair-review UI, JS
 | Decision | Value | Notes |
 |---|---|---|
 | Brand name | **JSON Bits** | Human-readable casing; use “JSON Bits” in prose and a compact wordmark in the header. |
-| Domain | **jsonbits.com** | Canonical host is `https://jsonbits.com`; Cloudflare Pages deployment target. |
+| Domain | **jsonbits.com** | Canonical host is `https://jsonbits.com`; attached to the Workers Static Assets deployment. |
 | Product | Client-side JSON toolbox | Fast, private, ad-light, no accounts, no paywalls. |
 | Audience | Developers first | Plain-English help and precise errors keep it approachable for occasional users without slowing experts down. |
 | Tone | Calm, precise, utility-first | No hype, no growth-hack language, no generic “AI” styling. |
@@ -272,24 +272,34 @@ Work resumed on a fresh OS with no Node/pnpm installed; the project files were i
 - The policy is deliberate: the site has no paywall, login, or crawler-only content, so there is nothing to protect from AI crawlers. If this changes, `robots.txt` and `llms.txt` will be updated together.
 - Privacy and Terms pages explain that the site makes no outbound data requests and that hosting logs contain only ordinary request metadata.
 
-## Deployment — Cloudflare Pages
+## Deployment — Cloudflare Workers Static Assets
+
+The site is deployed as an assets-only Worker (no Worker script, no `main`), not as a Cloudflare Pages project.
 
 | Setting | Value |
 |---|---|
-| Framework preset | Astro |
-| Build command | `pnpm build` |
-| Build output directory | `dist` |
-| Root directory | `/` (leave blank) |
-| Production branch | `main` |
-| `NODE_VERSION` | `22.23.4` — the current Pages v3 default and the floor in `package.json` `engines` |
-| `PNPM_VERSION` | `12.16.1` — matches `packageManager` |
-| Secrets / site env vars | none; no analytics, API keys, or server runtime |
+| Config file | `wrangler.jsonc` |
+| Worker name | `jsonbits` |
+| Deploy command | `npx wrangler deploy` |
+| Build command | `pnpm build` (configured under `build.command` so Wrangler builds before upload) |
+| Assets directory | `./dist` |
+| HTML handling | `drop-trailing-slash` — serves `/json-formatter` without a redirect, matching Astro `trailingSlash: 'never'` |
+| 404 handling | `404-page` — real 404 status with the custom `404.html` |
+| Local toolchain used | Node `26.14.0`, pnpm `12.16.1`; `package.json` still requires Node `>=22.23.4` |
+| Secrets / env vars | none; no analytics, API keys, or server runtime |
+| Live worker URL | `https://jsonbits.sadmansakib080212.workers.dev` |
+| Production version | `a6a7bc12-b6ba-4a19-8c4c-ed17f88713be` |
+| Custom domain | `jsonbits.com` attached to the Worker; HTTPS active |
+| `www` | CNAME `www` → `jsonbits.com` (proxied) plus Cloudflare Redirect Rule `https://www.jsonbits.com/*` → `https://jsonbits.com/${1}` (301) |
 
-- Pin both versions in the Pages environment. The v3 build image does not infer pnpm from the lockfile or Node from `engines`, so leaving them unset can silently select a different toolchain.
-- `public/_headers` ships as-is and provides the strict CSP (`connect-src 'none'`), nosniff, referrer policy, permissions policy, frame denial, COOP/CORP, revalidated HTML, and immutable `/_astro/*` and `/fonts/*` caching.
-- Custom domain: add `jsonbits.com` under Pages → Custom domains, let Cloudflare create the apex record (CNAME flattening), then add `www` and redirect it to the apex with a Redirect Rule. Keep one canonical host; canonical, Open Graph, sitemap, and `site` already point to `https://jsonbits.com`.
+- Git push does **not** auto-deploy. Future changes require running `npx wrangler deploy` locally (or adding a separate CI workflow later).
+- Static asset requests are free and unlimited on Workers. There is no `main` script, so no Worker invocations are billed and the free 100,000/day Worker request limit does not apply.
+- Current upload: 503 files, ~15.66 MB total, well under the 20,000-file and 25 MiB-per-file limits.
+- `public/_headers` ships as-is and provides the strict CSP (`connect-src 'none'`), nosniff, referrer policy, permissions policy, frame denial, COOP/CORP, revalidated HTML, and immutable `/_astro/*` and `/fonts/*` caching. Verified live on `https://jsonbits.com`.
+- Workers Static Assets does not support `Range` requests (returns full `200` instead of `206`); this site has no video/audio/PDF that needs byte ranges.
 - SSL/TLS: Full (strict), Always Use HTTPS on. HSTS is optional and only after every subdomain is confirmed HTTPS. Do not enable Rocket Loader or Cloudflare Web Analytics; both add scripts or requests and contradict the privacy claim.
-- Post-deploy checklist: `curl -I` a tool route and confirm 200 plus the CSP header; load `/`, all 17 tool routes, six hubs, five guides, `/privacy`, `/robots.txt`, and `/sitemap-index.xml`; check canonical/hreflang in page source; confirm the custom 404; open DevTools → Network, load a tool, run a sample, and confirm zero requests after the initial assets; paste a 10 MB document and confirm no upload; download a result and reopen the file locally; spot-check mobile stacking, theme persistence, and one non-English route. Submit the sitemap to Google Search Console and Bing Webmaster Tools after the first successful production deploy.
+- Post-deploy verification performed: `curl -sI` on `/`, `/json-formatter`, `/faq`, `/es/json-formatter`, and `/sitemap-index.xml` → `200` with no redirect; live CSP/security headers present; `www` root, tool, and FAQ URLs → `301` to apex with path and query preserved; Lighthouse 100/100/100 on home, tool, guide, FAQ, and localized tool pages; browser console 0 errors, 0 third-party requests.
+- Still to do after launch: submit the sitemap to Google Search Console and Bing Webmaster Tools; verify HTTP→HTTPS redirect separately if needed.
 
 ## Theme independence (supersedes the Phase 2 three-state theme)
 
