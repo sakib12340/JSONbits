@@ -1,15 +1,15 @@
 ---
 locale: fr
 toolId: ndjson-to-csv
-title: JSON Lines to CSV
-description: Convertissez des JSON Lines en CSV avec aplatissement des chemins pointés, citation RFC 4180, ligne d’en-tête facultative et protection des formules.
-summary: Transformez des enregistrements JSON délimités par des retours à la ligne en CSV adapté aux tableurs. Les objets imbriqués deviennent des colonnes à chemin pointé, les valeurs sont citées selon la RFC 4180 et les cellules ressemblant à des formules peuvent être neutralisées.
+title: "JSONL vers CSV en ligne : gratuit et privé | JSON Bits"
+description: "Convertissez JSONL vers CSV dans le navigateur avec colonnes à chemins pointés, citation RFC 4180 et protection des formules. Également NDJSON vers CSV."
+summary: "JSONL vers CSV transforme des enregistrements par ligne en un CSV prêt pour les tableurs."
 steps:
-  - Collez un fichier JSON Lines dont les lignes contiennent des objets, ou déposez-le.
+  - "Collez un fichier JSON Lines dont les lignes contiennent des objets, ou déposez-le, pour convertir JSONL vers CSV."
   - Choisissez le délimiteur, l’aplatissement, la ligne d’en-tête et la protection contre les formules.
   - Appuyez sur Exécuter, puis copiez le CSV ou téléchargez-le.
 example:
-  caption: Les objets imbriqués deviennent des colonnes à chemin pointé.
+  caption: "Les objets imbriqués deviennent des colonnes à chemin pointé."
   input: "{\"name\":\"Ada\",\"address\":{\"city\":\"London\"}}\\n{\"name\":\"Grace\",\"address\":{\"city\":\"New York\"}}"
   output: name,address.city\nAda,London\nGrace,"New York"
 mistakes:
@@ -17,7 +17,7 @@ mistakes:
   - Désactiver la protection contre les formules quand le CSV sera ouvert dans un tableur.
   - Oublier que l’aplatissement crée des noms de colonnes avec des points, parfois à renommer pour le système cible.
 faq:
-  - q: Comment traite-t-on les objets imbriqués ?
+  - q: "Comment JSONL vers CSV traite-t-il les objets imbriqués ?"
     a: Avec l’aplatissement activé, une clé imbriquée devient un nom de colonne pointé comme address.city. Les tableaux sont sérialisés en texte JSON dans une cellule, sauf si vous choisissez une représentation jointe. Sans aplatissement, une valeur objet est écrite en texte JSON.
   - q: Comment décide-t-on de la citation ?
     a: L’écrivain suit la RFC 4180. Un champ est entouré de guillemets doubles s’il contient le délimiteur, un guillemet, un retour chariot, un retour à la ligne ou des espaces en début ou fin. Les guillemets internes sont doublés. Les lignes se terminent par CRLF, comme l’attendent les tableurs.
@@ -31,7 +31,7 @@ faq:
     a: Non. L’analyse et l’écriture du CSV se déroulent toutes deux dans un Web Worker. Il n’y a aucun envoi, aucune analyse de contenu ni requête tiers ; la politique de sécurité du contenu interdit les connexions sortantes.
 ---
 
-CSV et JSON Lines résolvent des problèmes différents. JSON Lines est excellent pour les machines : chaque ligne est une valeur JSON complète et de nouveaux enregistrements peuvent être ajoutés à peu de frais. CSV est excellent pour les personnes : tableurs, bases de données et outils de rapport l’ouvrent directement. Convertir de l’un à l’autre est une étape fréquente d’un flux de données, et la partie délicate consiste à décider comment du JSON imbriqué devient des colonnes plates.
+JSONL vers CSV rapproche un flux d’enregistrements des tableurs. Chaque ligne est analysée séparément et les objets imbriqués deviennent des colonnes à chemins pointés. La conversion NDJSON vers CSV respecte la RFC 4180 et peut neutraliser les cellules qui ressemblent à des formules.
 
 ## Comment fonctionne l’aplatissement
 

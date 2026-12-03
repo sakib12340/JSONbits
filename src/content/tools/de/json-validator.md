@@ -1,15 +1,15 @@
 ---
 locale: de
 toolId: json-validator
-title: JSON Validator
-description: "JSON-Syntax im Browser prüfen und Zeile und Spalte jedes Fehlers erhalten – mit verständlichen Hinweisen. Nichts wird hochgeladen oder gespeichert."
-summary: "Prüfe, ob ein Dokument gültiges JSON ist, und sieh genau, wo und warum es scheitert, wenn nicht."
+title: "JSON Validator online: kostenlos & privat | JSON Bits"
+description: "Mit dem JSON Validator online JSON validieren und die JSON Syntax prüfen – mit Zeile, Spalte und verständlichem Hinweis. Nichts wird hochgeladen."
+summary: "Der JSON Validator prüft, ob ein Dokument gültiges JSON ist, und zeigt genau, wo und warum es scheitert."
 steps:
   - "Füge JSON in den Eingabebereich ein oder ziehe eine .json-Datei auf die Seite. Die Schaltfläche Beispiel lädt ein kurzes Dokument, das du absichtlich kaputt machen kannst."
-  - "Klicke auf Prüfen oder drücke Ctrl/Cmd+Enter. Die Prüfung ist ein Syntaxcheck und dauert selbst bei großen Dokumenten nur Millisekunden."
+  - "Klicke auf Prüfen oder drücke Ctrl/Cmd+Enter. Die Prüfung dient dazu, die JSON Syntax prüfen zu können, und dauert selbst bei großen Dokumenten nur Millisekunden."
   - "Lies das Ergebnis. Gültiges JSON meldet die Anzahl von Objekten, Arrays, Schlüsseln und Werten; ungültiges JSON nennt Zeile, Spalte und eine Korrektur."
 example:
-  caption: "Ein nachgestelltes Komma wird in der Zeile und Spalte gemeldet, an der der Parser gestoppt hat."
+  caption: "Ein nachgestelltes Komma wird in der Zeile und Spalte gemeldet, an der der Parser stoppte."
   input: |
     {
       "name": "JSON Bits",
@@ -25,7 +25,7 @@ mistakes:
   - "Rohe Zeilenumbrüche oder Tabs innerhalb einer Zeichenkette sind ungültig; verwende stattdessen die Escape-Formen \\n und \\t."
   - "Zwei Werte nebeneinander oder ein fehlendes Komma zwischen Eigenschaften erzeugen einen Fehler, der auf den zweiten Wert zeigt statt auf das fehlende Komma."
 faq:
-  - q: "Ist das ein JSON-Schema-Validator?"
+  - q: "Kann ich JSON validieren online, ohne meine Daten zu senden?"
     a: "Noch nicht. Diese Seite prüft nur die JSON-Syntax, woran die meisten defekten Dokumente scheitern. Ein eigener JSON-Schema-Validator ist als späteres Werkzeug geplant."
   - q: "Werden meine Daten bei der Prüfung irgendwohin gesendet?"
     a: "Nein. Die Prüfung läuft in einem Web Worker in diesem Tab, und die Seite ist so gebaut, dass sie bei geöffnetem Werkzeug keine Netzwerkanfragen stellen kann."
@@ -37,7 +37,7 @@ faq:
     a: "Nein. Syntaktische Gültigkeit heißt nur, dass das Dokument der JSON-Grammatik folgt. Pflichtfelder, Typen und Geschäftsregeln brauchen ein Schema oder eigene Prüfungen."
 ---
 
-Der JSON Validator beantwortet genau eine Frage: Folgt dieses Dokument der JSON-Grammatik, und wenn nicht, wo bricht es? Füge ein Dokument ein, ziehe eine Datei hinein oder lade das Beispiel und klicke auf Prüfen. Die Prüfung läuft in einem Web Worker, sodass selbst eine mehrere Megabyte große Datei untersucht wird, ohne Scrollen oder Tippen auf der Seite zu blockieren.
+Der JSON Validator beantwortet eine Frage: Folgt dieses Dokument der JSON-Grammatik? Du kannst JSON validieren online, indem du Text einfügst oder eine Datei ablegst, und die JSON Syntax prüfen lässt. Die Prüfung läuft in einem Web Worker, sodass große Dateien die Seite nicht blockieren.
 
 Bei gültiger Eingabe fasst das Ergebnis das Dokument zusammen: wie viele Objekte und Arrays es enthält, wie viele Werte und Schlüssel gezählt wurden und wie lange die Prüfung gedauert hat. Bei ungültiger Eingabe meldet das Panel die Zeile und Spalte, an der das Parsen gestoppt hat, zeigt die umgebenden Zeichen und erklärt die wahrscheinliche Ursache in verständlichen Worten – zum Beispiel, dass ein Komma vor einer schließenden Klammer nicht erlaubt ist.
 

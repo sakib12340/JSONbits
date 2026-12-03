@@ -1,12 +1,12 @@
 ---
 locale: de
 toolId: json-to-json-schema
-title: JSON to JSON Schema
-description: "Leite ein JSON-Schema aus einem Beispiel ab – mit erkannten Formaten, Enums, Draft-Einstellungen und Titeloptionen – und validiere dein JSON damit."
-summary: "Verwandle ein Beispieldokument in ein JSON-Schema, das du bearbeiten und wiederverwenden kannst. Die Ableitung erkennt Typen, Pflichtschlüssel, Item-Schemas, gängige String-Formate und Enums mit wenigen Werten – alles in deinem Browser."
+title: "JSON Schema aus JSON generieren | JSON Bits"
+description: "JSON Schema aus JSON generieren im Browser – mit erkannten Formaten, Enums und Draft-Optionen. Der JSON Schema Generator liefert ein bearbeitbares Schema."
+summary: "Ein JSON Schema Generator erzeugt aus einem Beispieldokument ein Schema, das du bearbeiten und wiederverwenden kannst."
 steps:
   - "Füge ein möglichst repräsentatives JSON-Beispiel in den Eingabebereich ein."
-  - "Wähle einen Draft, aktiviere Formaterkennung oder Enum-Erkennung und klicke auf Generieren."
+  - "Wähle einen Draft und aktiviere die Formaterkennung im JSON Schema Generator, dann klicke auf Generieren."
   - "Kopiere oder lade das Schema herunter, oder klicke auf Mit diesem Schema validieren, um es am selben Beispiel zu testen."
 example:
   caption: "Ein kleines Beispiel und das daraus abgeleitete Schema."
@@ -17,7 +17,7 @@ mistakes:
   - "Ein erkanntes Format als Garantie behandeln: JSON-Schema-Anmerkungen beschreiben eine Absicht, und Validierer setzen sie nur um, wenn sie entsprechend konfiguriert sind."
   - "Einen draft-07-Validierer mit einem 2020-12-Schema verwenden, ohne $schema-URI und Schlüsselwörter anzupassen."
 faq:
-  - q: "Wie entscheidet der Generator, welche Schlüssel Pflicht sind?"
+  - q: "Was erkennt der JSON Schema Generator?"
     a: "Bei einem einzelnen Objekt markiert er jeden Schlüssel des Beispiels als Pflichtfeld. Beim Zusammenführen der Objekte in einem Array ist ein Schlüssel nur dann Pflicht, wenn er in jedem Element vorkommt. Das entspricht dem häufigen Fall, dass eine Sammlung von Datensätzen eine stabile Form mit einigen optionalen Feldern teilt."
   - q: "Was passiert, wenn dasselbe Feld unterschiedliche Typen hat?"
     a: "Die zusammengefasste Eigenschaft erhält ein Typ-Array, zum Beispiel [\"string\", \"null\"]. Das ist gültiges JSON Schema und die übliche Art, ein Feld zu beschreiben, das manchmal als null fehlt."
@@ -31,7 +31,7 @@ faq:
     a: "Es ist ein Ausgangspunkt, keine Spezifikation. Die Ableitung sieht nur die Werte, die du eingefügt hast. Ergänze Beschreibungen, Einschränkungen und Beispiele selbst und speise mehrere repräsentative Dokumente ein, bevor du dich in einer Pipeline darauf verlässt."
 ---
 
-Ein JSON Schema ist ein Dokument, das ein anderes Dokument beschreibt: welche Eigenschaften es gibt, welche Typen sie tragen, welche Pflicht sind und welche Werte erlaubt sind. Ein solches Schema von Hand zu schreiben ist langsam, und der erste Entwurf stammt ohnehin meist aus einem Beispiel. Dieses Tool dreht die Reihenfolge um. Du fügst ein repräsentatives JSON-Dokument ein und erhältst ein Schema, das du bearbeiten, teilen oder an einen Validierer übergeben kannst.
+JSON Schema aus JSON generieren spart Zeit, denn der erste Entwurf stammt ohnehin aus einem Beispiel. Dieser JSON Schema Generator liest ein repräsentatives Dokument und gibt Typen, Pflichtschlüssel und Formate aus. Du kannst das Ergebnis sofort mit demselben Beispiel validieren.
 
 ## Was die Ableitung abdeckt
 

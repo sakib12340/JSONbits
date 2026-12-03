@@ -1,15 +1,15 @@
 ---
 locale: es
 toolId: ndjson-to-json
-title: JSON Lines to JSON
-description: "Convierte JSON Lines en un array JSON, omitiendo registros inválidos o deteniéndote en el primer error, con formato opcional y control de líneas en blanco."
-summary: "Recoge registros JSON delimitados por saltos de línea en un único array. Elige cómo tratar las líneas no válidas y en blanco, y aplica sangría a cada registro si lo deseas sin alterar los valores numéricos."
+title: "JSONL a JSON online: gratis y privado | JSON Bits"
+description: "Convierte JSONL a JSON en tu navegador, reuniendo las líneas en un array. Usa NDJSON a JSON con opciones para líneas inválidas y en blanco. Nada se sube."
+summary: "JSONL a JSON reúne registros por línea en un único array editable. Puedes elegir cómo tratar líneas inválidas y en blanco sin alterar los números."
 steps:
-  - "Pega o suelta un archivo JSON Lines en el panel de entrada."
+  - "Pega o suelta un archivo JSON Lines en el panel de entrada para convertir JSONL a JSON."
   - "Elige si omitir las líneas no válidas, recortar las líneas en blanco y aplicar sangría a cada registro."
   - "Pulsa Ejecutar y copia o descarga el array JSON resultante."
 example:
-  caption: "Dos líneas se convierten en un único array."
+  caption: "Dos líneas se convierten en un único array JSONL a JSON."
   input: '{"id":1}\n{"id":2}'
   output: '[{"id":1},{"id":2}]'
 mistakes:
@@ -17,7 +17,7 @@ mistakes:
   - "Aplicar sangría a un conjunto de datos enorme cuando un array compacto se descargaría mucho más rápido."
   - "Olvidar que las líneas en blanco se conservan a menos que actives Recortar líneas en blanco."
 faq:
-  - q: "¿Qué se produce exactamente?"
+  - q: "¿Qué hace JSONL a JSON con las líneas no válidas?"
     a: "Un único array JSON cuyos elementos son los valores de cada línea no vacía, en orden. Si una línea contiene un objeto o un número, ese exacto valor se convierte en el elemento correspondiente. La herramienta no inventa claves ni envuelve registros a menos que actives la sangría."
   - q: "¿Qué ocurre con las líneas no válidas?"
     a: "Por defecto la ejecución se detiene en la primera línea defectuosa e informa de su número, columna y pista. Activa Omitir líneas no válidas para continuar; esos registros se excluyen de la salida. Usa primero el Validador JSON Lines si necesitas un inventario completo de errores."
@@ -31,7 +31,7 @@ faq:
     a: "No. La lectura, la conversión y el formato ocurren dentro de tu navegador. No hay ninguna petición de red durante el uso de la herramienta ni almacenamiento persistente de tus datos."
 ---
 
-JSON Lines resulta práctico para productores y procesadores de flujos, pero la mayoría de las herramientas JSON esperan un único array u objeto. Convertir entre ambas formas es un primer paso habitual antes de analizar datos, importarlos en una base de datos o entregarlos a un formateador. Esta herramienta recoge las líneas en un array y te da control explícito sobre las partes conflictivas: registros rotos, líneas en blanco y tamaño de la salida.
+JSONL a JSON reúne registros independientes en un array que otras herramientas pueden leer. La conversión NDJSON a JSON respeta el orden de las líneas, conserva los números como texto y te deja decidir qué hacer con líneas rotas o vacías.
 
 ## El modelo de conversión
 

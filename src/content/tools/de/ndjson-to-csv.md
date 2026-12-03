@@ -1,11 +1,11 @@
 ---
 locale: de
 toolId: ndjson-to-csv
-title: JSON Lines to CSV
-description: "Konvertiere JSON-Lines-Datensätze in CSV mit Abflachung über Punktpfade, RFC-4180-Quoting, Kopfzeile und Schutz vor Formeln in Tabellenprogrammen."
-summary: "Wandle zeilengetrennte JSON-Datensätze in eine tabellenfreundliche CSV um. Verschachtelte Objekte werden zu Punktpfad-Spalten, Werte nach RFC 4180 in Anführungszeichen gesetzt, und formelartige Zellen lassen sich entschärfen."
+title: "JSONL zu CSV online: kostenlos & privat | JSON Bits"
+description: "JSONL zu CSV im Browser konvertieren – mit Punktpfad-Spalten, RFC-4180-Quoting und Formelschutz. Auch NDJSON zu CSV möglich, ohne Upload oder Speicherung."
+summary: "JSONL zu CSV macht aus zeilengetrennten Datensätzen eine tabellenfreundliche CSV-Datei."
 steps:
-  - "Füge JSON Lines ein oder ziehe eine Datei herunter, deren Zeilen Objekte enthalten."
+  - "Füge JSON Lines ein, deren Zeilen Objekte enthalten, um JSONL zu CSV zu konvertieren, oder ziehe eine Datei hinein."
   - "Wähle Trennzeichen, Abflachung, Kopfzeile und den Schutz vor Formeln."
   - "Klicke auf Ausführen und kopiere die CSV oder lade sie als Datei herunter."
 example:
@@ -17,7 +17,7 @@ mistakes:
   - "Den Formelschutz abschalten, obwohl die CSV in einem Tabellenprogramm geöffnet wird."
   - "Vergessen, dass die Abflachung Spaltennamen mit Punkten erzeugt, die im Zielsystem möglicherweise umbenannt werden müssen."
 faq:
-  - q: "Wie werden verschachtelte Objekte behandelt?"
+  - q: "Wie behandelt JSONL zu CSV verschachtelte Objekte?"
     a: "Bei aktiver Abflachung wird ein verschachtelter Schlüssel zu einem Spaltennamen mit Punkt, etwa address.city. Tieferliegende Verschachtelungen folgen demselben Muster. Arrays werden als JSON-Text in einer Zelle serialisiert, sofern du nicht auf eine verbundene Darstellung umgestellt hast. Ohne Abflachung wird ein Objektwert als sein JSON-Text geschrieben."
   - q: "Wie wird entschieden, wann in Anführungszeichen gesetzt wird?"
     a: "Der Schreiber folgt RFC 4180. Ein Feld wird in doppelte Anführungszeichen gesetzt, wenn es das Trennzeichen, ein Anführungszeichen, einen Wagenrücklauf, einen Zeilenumbruch oder führende bzw. abschließende Leerzeichen enthält. Eingebettete Anführungszeichen werden verdoppelt. Zeilen enden mit CRLF, wie es Tabellenprogramme erwarten."
@@ -31,7 +31,7 @@ faq:
     a: "Nein. Parsing und CSV-Schreiben laufen beide in einem Web Worker. Es gibt keine Uploads, keine Analysen und keine Anfragen an Drittanbieter; die Content-Security-Policy verbietet ausgehende Verbindungen."
 ---
 
-CSV und JSON Lines lösen unterschiedliche Probleme. JSON Lines ist hervorragend für Maschinen: Jede Zeile ist ein vollständiger JSON-Wert, und neue Datensätze lassen sich günstig anhängen. CSV ist hervorragend für Menschen: Tabellenprogramme, Datenbanken und Berichtswerkzeuge öffnen sie direkt. Die Konvertierung in die jeweils andere Richtung ist ein häufiger Schritt in einem Datenworkflow, und das Unangenehme daran ist die Entscheidung, wie verschachteltes JSON zu flachen Spalten wird.
+JSONL zu CSV bringt zeilenbasierte Datensätze in Tabellenform. Jede Zeile wird einzeln geparst, verschachtelte Objekte werden zu Punktpfad-Spalten, und die Ausgabe folgt RFC 4180. Die Konvertierung NDJSON zu CSV kann formelartige Zellen entschärfen.
 
 ## So funktioniert das Abflachen
 

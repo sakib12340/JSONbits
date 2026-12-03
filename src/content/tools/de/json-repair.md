@@ -1,11 +1,11 @@
 ---
 locale: de
 toolId: json-repair
-title: JSON Repair
-description: "Ungültiges JSON im Browser reparieren: Kommas, Kommentare, Anführungszeichen, Schlüssel ohne Quotes und Python-Literale – mit Liste der Korrekturen."
-summary: "Behebe die mechanischen Fehler, die JSON ungültig machen, und sieh genau, welche Korrekturen angewendet wurden, bevor du das Ergebnis verwendest."
+title: "JSON reparieren online: kostenlos & privat | JSON Bits"
+description: "JSON reparieren im Browser: ungültiges JSON korrigieren, JSON-Fehler beheben und ein Komma am Ende JSON entfernen. Jede Korrektur wird gelistet."
+summary: "JSON reparieren behebt mechanische Fehler und zeigt die Liste der Korrekturen, bevor du das Ergebnis verwendest."
 steps:
-  - "Füge das defekte Dokument ein oder ziehe eine Datei hinein. Drücke Reparieren oder Ctrl/Cmd+Enter; das Beispiel enthält mehrere häufige Fehler auf einmal."
+  - "Füge das defekte Dokument ein, um JSON zu reparieren. Drücke Reparieren oder Ctrl/Cmd+Enter; das Beispiel enthält mehrere häufige Fehler."
   - "Prüfe die Liste der angewendeten Korrekturen, etwa entfernte nachgestellte Kommas oder ersetzte typografische Anführungszeichen, neben der reparierten Ausgabe."
   - "Kopiere das bereinigte JSON oder lade es herunter und prüfe es anschließend mit dem Validator, bevor du es auslieferst."
 example:
@@ -25,7 +25,7 @@ mistakes:
   - "Annehmen, die reparierte Ausgabe sei inhaltlich korrekt. Prüfe die Änderungsliste; ein entfernter Kommentar kann Informationen enthalten haben."
   - "Reparatur auf ein Dokument anwenden, das gar kein JSON ist, etwa ein JavaScript-Modul mit Imports und Ausdrücken."
 faq:
-  - q: "Welche Fehler lassen sich automatisch reparieren?"
+  - q: "Kann ich ein Komma am Ende JSON automatisch korrigieren?"
     a: "Kommentare, nachgestellte Kommas, Zeichenketten in einfachen Anführungszeichen, typografische Anführungszeichen, Schlüssel ohne Anführungszeichen und Python-Literale wie None, True und False. Jede Korrektur wird aufgelistet, damit du sie prüfen kannst."
   - q: "Verändert die Reparatur meine Daten?"
     a: "Sie schreibt nur die Syntax um. Schlüssel, Werte und ihre Reihenfolge bleiben gleich, und Zahlentoken werden beibehalten statt neu berechnet."
@@ -37,7 +37,7 @@ faq:
     a: "Nein. Die Reparatur läuft in einem Web Worker in diesem Tab, daher bleiben ungültige und gültige Dokumente gleichermaßen auf deinem Gerät."
 ---
 
-JSON Repair kümmert sich um die Fehler, die ein Dokument aus langweiligen, mechanischen Gründen ungültig machen. Kommentare, nachgestellte Kommas, einfache Anführungszeichen, typografische Anführungszeichen aus einem Textverarbeitungsprogramm, Schlüssel ohne Anführungszeichen und Python-Literale wie `True` oder `None` werden in gültiges JSON umgeschrieben, und jede Änderung wird aufgelistet, damit das Ergebnis keine Blackbox ist.
+JSON reparieren hilft, wenn ein Dokument aus langweiligen Gründen scheitert: Kommentare, einfache Anführungszeichen, Schlüssel ohne Quotes oder ein Komma am Ende JSON. Das Tool kann ungültiges JSON korrigieren und JSON-Fehler beheben, listet aber jede Änderung auf, damit nichts unbemerkt passiert.
 
 Die Reparatur läuft in einem Web Worker, sodass die Seite auch bei großer Eingabe reagiert. Zahlentoken werden als Text kopiert, wodurch ein repariertes Dokument seine 64-Bit-Ganzzahlen und langen Dezimalzahlen intakt behält. Die Ausgabe lässt sich sofort kopieren oder herunterladen.
 

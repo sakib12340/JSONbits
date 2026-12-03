@@ -1,11 +1,11 @@
 ---
 locale: pt
 toolId: jwt-decoder
-title: JWT Decoder
-description: "Decodifique cabeçalhos e payloads de JWT localmente, leia claims e prazos em forma legível, e veja por que esta ferramenta nunca verifica a assinatura."
-summary: "Um decodificador de JWT divide um JSON Web Token em cabeçalho e payload, decodifica ambos com base64url e mostra os claims de forma legível. Tudo acontece no seu navegador: o token nunca é enviado, armazenado nem colocado na URL."
+title: "Decodificar JWT Online: Grátis e Privado | JSON Bits"
+description: "Decodificar JWT no navegador para ler token JWT e ver claims do JWT com expiração legível. Um decodificador JWT online que nunca verifica a assinatura."
+summary: "Decodificar JWT mostra cabeçalho e payload em texto legível, sem verificar a assinatura."
 steps:
-  - "Cole um JWT no painel de entrada. Um prefixo 'Bearer ' no início e quebras de linha são aceitos."
+  - "Cole um JWT no painel de entrada para decodificar JWT. Um prefixo Bearer e quebras de linha são aceitos."
   - "Pressione Decodificar. O worker divide o token, decodifica o cabeçalho e o payload com base64url e analisa ambos os objetos JSON."
   - "Leia a tabela de claims para expiração, emissor, assunto e algoritmo, e use Copiar ou Baixar para o JSON decodificado."
 example:
@@ -17,7 +17,7 @@ mistakes:
   - "Colar um token criptografado de cinco partes (JWE); esses não podem ser decodificados sem uma chave de descriptografia."
   - "Supor que o claim exp esteja sempre presente; tokens podem omiti-lo ou usar outro claim para o prazo."
 faq:
-  - q: "Esta ferramenta verifica a assinatura do JWT?"
+  - q: "Este decodificador JWT online verifica a assinatura?"
     a: "Não. Decodificar lê o cabeçalho e o payload codificados em base64url e analisa o JSON dentro deles. Verificar uma assinatura exige a chave do emissor e uma checagem criptográfica, e esta ferramenta deliberadamente não faz nenhum dos dois. Ela avisa quando o cabeçalho diz que alg é none ou quando o segmento de assinatura está ausente."
   - q: "Meu token é enviado ou armazenado em algum lugar?"
     a: "Não. O token é decodificado dentro de um Web Worker no seu navegador. A página não faz nenhuma requisição de rede enquanto você usa a ferramenta, o token não é gravado no localStorage nem no IndexedDB, e nunca é colocado na barra de endereço. Fechar a aba o descarta."
@@ -31,7 +31,7 @@ faq:
     a: "São claims do cabeçalho. O cabeçalho descreve como o token é codificado e qual chave o assinou. Claims como iss, sub, aud, exp, iat e nbf ficam no payload. A tabela de claims os agrupa para você distinguir os dois conjuntos de relance."
 ---
 
-Um JSON Web Token é três strings separadas por pontos: um cabeçalho, um payload e uma assinatura. As duas primeiras são objetos JSON codificados com base64url, que é um alfabeto base64 seguro para colocar em uma URL. Decodificar significa reverter essa codificação e ler o JSON. É uma operação de exibição, não uma verificação de segurança, e manter essas duas ideias separadas é a principal razão para usar um decodificador dedicado.
+Decodificar JWT significa reverter a codificação base64url do cabeçalho e do payload. Este decodificador JWT online deixa você ler token JWT e conferir claims do JWT como emissor, assunto e expiração. Ele não verifica a assinatura: mostrar um token não prova que ele é válido.
 
 ## O que o decodificador mostra
 

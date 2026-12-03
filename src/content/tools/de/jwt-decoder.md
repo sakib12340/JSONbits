@@ -1,11 +1,11 @@
 ---
 locale: de
 toolId: jwt-decoder
-title: JWT Decoder
-description: "Dekodiere JWT-Header und -Payload lokal, lies Claims und Ablaufzeiten verständlich und erfahre, warum die Signatur von diesem Tool nie geprüft wird."
-summary: "Ein JWT-Decoder zerlegt ein JSON Web Token in Header und Payload, dekodiert beide Segmente mit base64url und zeigt die Claims lesbar an – vollständig in deinem Browser, ohne Upload oder Speicherung."
+title: "JWT decodieren online: kostenlos & privat | JSON Bits"
+description: "JWT decodieren im Browser, ein JWT Token lesen und JWT Claims verständlich anzeigen – inklusive Ablaufzeit. Der JWT Decoder prüft nie die Signatur."
+summary: "JWT decodieren zerlegt Header und Payload und zeigt Claims lesbar an, ohne die Signatur zu prüfen."
 steps:
-  - "Füge ein JWT in den Eingabebereich ein. Ein vorangestelltes Bearer-Präfix und Zeilenumbrüche werden beide akzeptiert."
+  - "Füge ein JWT in den Eingabebereich ein, um JWT zu decodieren. Ein Bearer-Präfix und Zeilenumbrüche sind erlaubt."
   - "Klicke auf Dekodieren. Der Worker zerlegt das Token, dekodiert Header und Payload mit base64url und parst beide JSON-Objekte."
   - "Lies die Claim-Tabelle zu Ablauf, Aussteller, Subjekt und Algorithmus und nutze Kopieren oder Herunterladen für das dekodierte JSON."
 example:
@@ -17,7 +17,7 @@ mistakes:
   - "Ein fünfteiliges verschlüsseltes Token (JWE) einfügen; dieses lässt sich ohne Entschlüsselungsschlüssel nicht dekodieren."
   - "Davon ausgehen, dass der exp-Claim immer vorhanden ist; Tokens können ihn weglassen oder einen anderen Claim für die Lebensdauer nutzen."
 faq:
-  - q: "Prüft dieses Tool die JWT-Signatur?"
+  - q: "Prüft der JWT Decoder online die Signatur?"
     a: "Nein. Dekodieren liest die base64url-kodierten Segmente Header und Payload und parst das enthaltene JSON. Eine Signaturprüfung braucht den Schlüssel des Ausstellers und eine kryptografische Kontrolle; dieses Tool tut bewusst keines von beidem. Es warnt dich, wenn der Header alg: none angibt oder das Signatursegment fehlt."
   - q: "Wird mein Token irgendwo hochgeladen oder gespeichert?"
     a: "Nein. Das Token wird in einem Web Worker in deinem Browser dekodiert. Die Seite stellt während der Nutzung keine Netzwerkanfrage, das Token landet weder in localStorage noch in IndexedDB und nie in der Adresszeile. Beim Schließen des Tabs ist es verschwunden."
@@ -31,7 +31,7 @@ faq:
     a: "Es sind Header-Claims. Der Header beschreibt, wie das Token kodiert ist und welcher Schlüssel es signiert hat. Claims wie iss, sub, aud, exp, iat und nbf liegen im Payload. Die Claim-Tabelle gruppiert beide Sätze, damit du auf einen Blick erkennst, woher ein Wert stammt."
 ---
 
-Ein JSON Web Token besteht aus drei durch Punkte getrennten Zeichenketten: einem Header, einem Payload und einer Signatur. Die ersten beiden sind JSON-Objekte, die mit base64url kodiert sind, einem Base64-Alphabet, das sich sicher in einer URL verwenden lässt. Dekodieren bedeutet, diese Kodierung rückgängig zu machen und das JSON zu lesen. Es ist eine Anzeigeoperation, keine Sicherheitsprüfung – diese beiden Dinge auseinanderzuhalten ist der wichtigste Grund für einen dedizierten Decoder.
+JWT decodieren bedeutet, die base64url-kodierten Segmente eines Tokens zu lesen. Mit diesem JWT Decoder online kannst du ein JWT Token lesen und JWT Claims wie Aussteller, Subjekt und Ablaufzeit sehen. Die Signatur wird bewusst nicht geprüft: Ein dekodiertes Token ist kein Beweis für seine Echtheit.
 
 ## Was der Decoder anzeigt
 

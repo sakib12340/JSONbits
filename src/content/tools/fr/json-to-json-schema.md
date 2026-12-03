@@ -1,15 +1,15 @@
 ---
 locale: fr
 toolId: json-to-json-schema
-title: JSON to JSON Schema
-description: Déduisez un schéma JSON d’un exemple, avec détection des formats et des énumérations, choix de la version et options de titre, puis validez votre JSON.
-summary: Transformez un document d’exemple en schéma JSON que vous pouvez modifier et réutiliser. Le générateur déduit les types, les clés obligatoires, les schémas d’éléments, les formats de chaîne courants et les énumérations de faible cardinalité, le tout dans votre navigateur.
+title: "Générer un JSON Schema à partir de JSON | JSON Bits"
+description: "Générer un JSON Schema à partir de JSON dans le navigateur avec un générateur de schéma JSON qui détecte types et formats. Validez ensuite l’exemple."
+summary: "Un générateur de schéma JSON crée un schéma à partir d’un document d’exemple que vous pouvez modifier."
 steps:
   - Collez un exemple JSON représentatif dans le volet d’entrée.
-  - Choisissez une version, activez la détection des formats ou des énumérations, puis appuyez sur Générer.
+  - "Choisissez une version, activez la détection des formats dans le générateur de schéma JSON, puis appuyez sur Générer."
   - Copiez ou téléchargez le schéma, ou appuyez sur Valider avec ce schéma pour le tester sur l’exemple.
 example:
-  caption: Un petit exemple et le schéma qui en a été déduit.
+  caption: "Un petit exemple et le schéma qui en a été déduit."
   input: "{ \"name\": \"Ada\", \"age\": 36, \"email\": \"ada@example.com\" }"
   output: "{ \"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"type\": \"object\", \"properties\": { \"name\": { \"type\": \"string\" }, \"age\": { \"type\": \"integer\" }, \"email\": { \"type\": \"string\", \"format\": \"email\" } }, \"required\": [\"name\", \"age\", \"email\"] }"
 mistakes:
@@ -17,7 +17,7 @@ mistakes:
   - "Considérer un format détecté comme une garantie : les annotations JSON Schema décrivent une intention, et les validateurs ne les appliquent que s’ils sont configurés pour."
   - Utiliser un validateur draft-07 avec un schéma 2020-12 sans adapter l’URI $schema ni les mots-clés.
 faq:
-  - q: Comment le générateur décide-t-il quelles clés sont obligatoires ?
+  - q: "Que détecte le générateur de schéma JSON ?"
     a: Pour un objet unique, il marque toutes les clés de l’exemple comme obligatoires. Quand il fusionne les objets d’un tableau, une clé n’est obligatoire que si elle apparaît dans chaque élément. Cela correspond au cas courant où une collection d’enregistrements partage une forme stable avec quelques champs facultatifs.
   - q: Que se passe-t-il quand un même champ a des types différents ?
     a: La propriété fusionnée reçoit un tableau de types, par exemple ["string", "null"]. C’est du JSON Schema valide et la façon habituelle de décrire un champ parfois absent ou à null.
@@ -31,7 +31,7 @@ faq:
     a: C’est un point de départ, pas une spécification. L’inférence ne voit que les valeurs que vous avez collées. Ajoutez vous-même descriptions, contraintes et exemples, et nourrissez-le de plusieurs documents représentatifs avant de l’utiliser dans un pipeline.
 ---
 
-Un JSON Schema est un document qui en décrit un autre : quelles propriétés existent, quels types elles contiennent, lesquelles sont obligatoires et quelles valeurs sont autorisées. Écrire un schéma à la main prend du temps, et le premier brouillon vient de toute façon d’un exemple. Cet outil inverse l’ordre. Collez un document JSON représentatif et il produit un schéma que vous pouvez modifier, partager ou transmettre à un validateur.
+Générer un JSON Schema à partir de JSON à la main prend du temps. Ce générateur de schéma JSON lit un exemple et produit les types, les clés obligatoires et les formats, pour que vous puissiez valider le résultat immédiatement. Tout se passe dans votre navigateur.
 
 ## Ce que couvre l’inférence
 

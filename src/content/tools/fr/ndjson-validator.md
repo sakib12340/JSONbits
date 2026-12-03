@@ -1,15 +1,15 @@
 ---
 locale: fr
 toolId: ndjson-validator
-title: JSON Lines Validator
-description: Validez les fichiers JSON Lines ligne par ligne avec des numéros précis, le compte des lignes vides et une liste d’erreurs plafonnée cliquable pour sauter.
-summary: Vérifiez chaque ligne d’un fichier JSON Lines ou NDJSON indépendamment. Le validateur indique les numéros de ligne exacts, distingue les lignes vides des lignes invalides et vous mène directement au premier enregistrement fautif.
+title: "Validateur JSONL en ligne : gratuit et privé | JSON Bits"
+description: "Utilisez notre validateur JSONL pour valider NDJSON ligne par ligne avec numéros exacts et erreurs cliquables. Il sert aussi à valider JSON Lines."
+summary: "Le validateur JSONL vérifie chaque ligne d’un fichier NDJSON séparément et signale la ligne exacte de chaque erreur."
 steps:
-  - Collez vos données JSON Lines ou déposez un fichier .ndjson / .jsonl sur la page.
+  - "Collez vos données JSON Lines ou déposez un fichier .ndjson / .jsonl sur la page pour utiliser le validateur JSONL."
   - Choisissez de vous arrêter ou non à la première erreur, puis appuyez sur Valider.
   - Lisez le résumé et la liste d’erreurs ; cliquez sur une erreur pour sauter à cette ligne dans l’entrée.
 example:
-  caption: Une ligne valide suivie d’une ligne invalide.
+  caption: "Une ligne valide suivie d’une ligne invalide."
   input: "{\"id\":1,\"name\":\"Ada\"}\\n{\"id\":2,\"name\":}"
   output: Lines 2 · Valid 1 · Invalid 1 · Blank 0\nL2:17 Expected a value
 mistakes:
@@ -17,7 +17,7 @@ mistakes:
   - Oublier qu’un retour à la ligne final est normal et ne crée pas d’enregistrement supplémentaire.
   - Supposer que la première erreur est la seule ; désactivez l’arrêt au premier pour voir un résultat plafonné sur tout le fichier.
 faq:
-  - q: Qu’est-ce qu’un fichier JSON Lines ?
+  - q: "En quoi le validateur JSONL diffère-t-il d’un validateur JSON ?"
     a: C’est un fichier texte où chaque ligne est une valeur JSON complète et indépendante. Il n’y a ni tableau enveloppant ni virgules entre les enregistrements. On peut ainsi ajouter un enregistrement sans réécrire le fichier, et le lire ligne par ligne.
   - q: En quoi la validation diffère-t-elle d’un validateur JSON classique ?
     a: "Un validateur classique analyse un seul document. Ici, chaque ligne est son propre document : l’outil signale donc un numéro de ligne pour chaque problème et compte séparément les lignes valides, invalides et vides. Un seul enregistrement cassé ne rend pas le reste du fichier inutilisable."
@@ -29,7 +29,7 @@ faq:
     a: Elle interrompt l’analyse dès qu’une ligne fautive est trouvée. C’est utile quand vous corrigez un fichier problème par problème et ne voulez pas attendre une analyse complète d’une très grande entrée.
 ---
 
-JSON Lines, aussi appelé NDJSON, stocke une valeur JSON par ligne. Le format est volontairement minuscule : ni tableau enveloppant, ni virgules, ni règles d’indentation partagées. Cette simplicité en fait un favori pour les journaux, les flux d’événements et les grands jeux de données, car un producteur peut ajouter une ligne et un consommateur en lire une sans charger tout le fichier. Le compromis est qu’une ligne mal formée ne produit pas une erreur globale de fichier comme le ferait un document JSON classique. Chaque ligne doit être vérifiée pour elle-même.
+Un validateur JSONL vérifie chaque ligne comme un document indépendant. Vous pouvez valider NDJSON ou valider JSON Lines et obtenir le numéro exact de chaque erreur, avec des comptes séparés pour les lignes valides, invalides et vides. Une ligne cassée ne rend pas le reste du fichier inutilisable.
 
 ## Ce que signale ce validateur
 

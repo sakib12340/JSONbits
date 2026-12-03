@@ -1,15 +1,15 @@
 ---
 locale: de
 toolId: ndjson-to-json
-title: JSON Lines to JSON
-description: "Wandle JSON Lines in ein JSON-Array um, überspringe ungültige Datensätze oder brich beim ersten Fehler ab, mit Formatierung und Leerzeilen-Kontrolle."
-summary: "Sammle zeilengetrennte JSON-Datensätze in einem einzigen Array. Bestimme, wie ungültige und leere Zeilen behandelt werden, und formatiere Datensätze auf Wunsch, ohne Zahlenwerte zu verändern."
+title: "JSONL zu JSON online: kostenlos & privat | JSON Bits"
+description: "JSONL zu JSON im Browser umwandeln – Zeilen zu einem Array sammeln, mit Optionen für ungültige und leere Zeilen. Auch NDJSON zu JSON möglich."
+summary: "JSONL zu JSON sammelt zeilengetrennte Datensätze in einem einzigen Array, das du weiterbearbeiten kannst."
 steps:
-  - "Füge JSON Lines in den Eingabebereich ein oder ziehe eine Datei dorthin."
+  - "Füge JSON Lines ein oder ziehe eine Datei hinein, um JSONL zu JSON zu konvertieren. Wähle dann die Optionen für ungültige und leere Zeilen."
   - "Lege fest, ob ungültige Zeilen übersprungen, Leerzeilen entfernt und Datensätze formatiert werden sollen."
   - "Klicke auf Ausführen und kopiere das entstandene JSON-Array oder lade es herunter."
 example:
-  caption: "Zwei Zeilen werden zu einem Array."
+  caption: "Zwei Zeilen werden zu einem Array JSONL zu JSON."
   input: '{"id":1}\n{"id":2}'
   output: '[{"id":1},{"id":2}]'
 mistakes:
@@ -17,7 +17,7 @@ mistakes:
   - "Einen riesigen Datensatz formatieren, obwohl ein kompaktes Array viel schneller heruntergeladen würde."
   - "Vergessen, dass Leerzeilen erhalten bleiben, solange Leerzeilen entfernen nicht aktiviert ist."
 faq:
-  - q: "Was genau wird erzeugt?"
+  - q: "Was macht JSONL zu JSON mit ungültigen Zeilen?"
     a: "Ein einziges JSON-Array, dessen Elemente die Werte aus jeder nicht leeren Zeile in ihrer Reihenfolge sind. Enthält eine Zeile ein Objekt oder eine Zahl, wird genau dieser Wert zum entsprechenden Element. Das Tool erfindet keine Schlüssel und verpackt Datensätze nicht, solange du keine Formatierung einschaltest."
   - q: "Was passiert mit ungültigen Zeilen?"
     a: "Standardmäßig bricht der Lauf bei der ersten schlechten Zeile ab und meldet Nummer, Spalte und einen Hinweis. Schalte Ungültige Zeilen überspringen ein, um über Probleme hinweg fortzufahren; diese Datensätze fehlen dann in der Ausgabe. Brauchst du ein vollständiges Fehlerverzeichnis, nutze zuerst den NDJSON Validator."
@@ -31,7 +31,7 @@ faq:
     a: "Nein. Lesen, Konvertieren und Formatieren finden vollständig in deinem Browser statt. Während der Nutzung gibt es keine Netzwerkanfrage und keine dauerhafte Speicherung deiner Daten."
 ---
 
-JSON Lines ist praktisch für Produzenten und Stream-Prozessoren, doch die meisten JSON-Tools erwarten ein einzelnes Array oder Objekt. Der Wechsel zwischen diesen beiden Formen ist ein üblicher erster Schritt, bevor Daten analysiert, in eine Datenbank importiert oder an einen Formatierer übergeben werden. Dieses Tool sammelt die Zeilen zu einem Array und gibt dir dabei ausdrückliche Kontrolle über die unordentlichen Teile: defekte Datensätze, Leerzeilen und die Größe der Ausgabe.
+JSONL zu JSON zu konvertieren sammelt unabhängige Zeilen in einem Array, das andere Tools erwarten. Die Umwandlung NDJSON zu JSON behält die Reihenfolge, bewahrt Zahlen als Text und lässt dich ungültige oder leere Zeilen bewusst behandeln.
 
 ## Das Konvertierungsmodell
 

@@ -1,11 +1,11 @@
 ---
 locale: fr
 toolId: json-repair
-title: JSON Repair
-description: "Réparez du JSON invalide dans le navigateur : virgules finales, commentaires, guillemets et littéraux Python, avec le détail des corrections."
-summary: "Corrigez les erreurs mécaniques qui rendent un JSON invalide et voyez exactement quelles réparations ont été appliquées avant d’utiliser le résultat."
+title: "Réparer JSON en ligne : gratuit et privé | JSON Bits"
+description: "Réparer JSON dans le navigateur : corriger JSON invalide, une virgule en trop dans JSON, les commentaires et les guillemets. Chaque changement est listé."
+summary: "Réparer JSON corrige les erreurs mécaniques et affiche la liste des corrections avant d’utiliser le résultat."
 steps:
-  - "Collez le document cassé ou déposez un fichier. Appuyez sur Réparer ou sur Ctrl/Cmd+Entrée ; l’exemple réunit plusieurs erreurs courantes à la fois."
+  - "Collez le document cassé ou déposez un fichier pour réparer JSON. Appuyez sur Réparer ou sur Ctrl/Cmd+Entrée ; l’exemple réunit plusieurs erreurs courantes."
   - "Parcourez la liste des corrections appliquées, comme les virgules finales supprimées ou les guillemets typographiques remplacés, à côté de la sortie réparée."
   - "Copiez ou téléchargez le JSON propre, puis passez-le dans le validateur pour confirmer le résultat avant de le publier."
 example:
@@ -25,7 +25,7 @@ mistakes:
   - "Supposer que la sortie réparée est sémantiquement correcte. Parcourez la liste des corrections ; un commentaire supprimé pouvait porter une information."
   - "Utiliser la réparation sur un document qui n’est pas du JSON, comme un module JavaScript avec des imports et des expressions."
 faq:
-  - q: "Quelles erreurs peuvent être réparées automatiquement ?"
+  - q: "Peut-il corriger une virgule en trop dans JSON ?"
     a: "Les commentaires, les virgules finales, les chaînes entre guillemets simples, les guillemets typographiques, les clés sans guillemets et les littéraux Python comme None, True et False. Chaque réparation est listée pour que vous puissiez la vérifier."
   - q: "La réparation modifie-t-elle mes données ?"
     a: "Elle ne réécrit que la syntaxe. Les clés, les valeurs et leur ordre restent identiques, et les jetons numériques sont conservés plutôt que recalculés."
@@ -37,7 +37,7 @@ faq:
     a: "Non. La réparation s’exécute dans un Web Worker de cet onglet, donc les documents invalides comme les documents valides restent sur votre appareil."
 ---
 
-JSON Repair traite les erreurs qui rendent un document invalide pour des raisons mécaniques et ennuyeuses. Les commentaires, les virgules finales, les guillemets simples, les guillemets typographiques d’un traitement de texte, les clés sans guillemets et les littéraux Python comme `True` ou `None` sont réécrits en JSON valide, et chaque changement est listé pour que le résultat ne soit jamais une boîte noire.
+Réparer JSON aide quand un document échoue pour des raisons mécaniques : commentaires, guillemets simples, clés sans guillemets ou virgule en trop dans JSON. L’outil peut corriger un JSON invalide dans votre navigateur, mais il liste chaque changement pour que rien ne soit modifié en silence.
 
 La réparation s’exécute dans un Web Worker, la page reste donc réactive même avec une entrée volumineuse. Les jetons numériques sont copiés en texte, ce qui signifie qu’un document réparé conserve intacts ses entiers de 64 bits et ses décimales longues. La sortie peut être copiée ou téléchargée immédiatement.
 

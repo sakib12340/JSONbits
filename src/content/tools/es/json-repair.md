@@ -1,11 +1,11 @@
 ---
 locale: es
 toolId: json-repair
-title: JSON Repair
-description: "Repara JSON no válido en el navegador: comas finales, comentarios, comillas, claves sin comillas y literales de Python, con una lista de correcciones."
-summary: "Corrige los errores mecánicos que rompen el JSON y consulta exactamente qué reparaciones se aplicaron antes de usar el resultado."
+title: "Reparar JSON online: gratis y privado | JSON Bits"
+description: "Reparar JSON en el navegador: corrige JSON inválido, coma final en JSON, comentarios y comillas. Revisa cada cambio antes de usar el resultado."
+summary: "Reparar JSON corrige errores mecánicos y muestra la lista de cambios aplicados antes de usar el resultado."
 steps:
-  - "Pega el documento roto o suelta un archivo. Pulsa Reparar o Ctrl/Cmd+Enter; el ejemplo reúne varios errores habituales a la vez."
+  - "Pega el documento roto o suelta un archivo para reparar JSON. Pulsa Reparar o Ctrl/Cmd+Enter; el ejemplo reúne varios errores habituales a la vez."
   - "Revisa la lista de correcciones aplicadas, como comas finales eliminadas o comillas tipográficas sustituidas, junto a la salida reparada."
   - "Copia o descarga el JSON limpio y pásalo por el validador para confirmar el resultado antes de publicarlo."
 example:
@@ -25,7 +25,7 @@ mistakes:
   - "Dar por hecho que la salida reparada es semánticamente correcta. Revisa la lista de correcciones; un comentario eliminado puede haber aportado información."
   - "Usar la reparación en un documento que no es JSON, como un módulo de JavaScript con imports y expresiones."
 faq:
-  - q: "¿Qué errores se pueden reparar automáticamente?"
+  - q: "¿Puede arreglar JSON con una coma final?"
     a: "Comentarios, comas finales, cadenas con comillas simples, comillas tipográficas, claves sin comillas y literales de Python como None, True y False. Cada reparación se enumera para que puedas revisarla."
   - q: "¿La reparación cambia mis datos?"
     a: "Solo reescribe la sintaxis. Las claves, los valores y su orden se mantienen, y los tokens numéricos se conservan en lugar de recalcularse."
@@ -37,7 +37,7 @@ faq:
     a: "No. La reparación se ejecuta en un Web Worker de esta pestaña, así que tanto los documentos inválidos como los válidos permanecen en tu dispositivo."
 ---
 
-JSON Repair se ocupa de los errores que hacen que un documento no sea válido por motivos mecánicos y aburridos. Los comentarios, las comas finales, las comillas simples, las comillas tipográficas de un procesador de textos, las claves sin comillas y los literales de Python como `True` o `None` se reescriben como JSON válido, y cada cambio se enumera para que el resultado nunca sea una caja negra.
+Reparar JSON resulta útil cuando un documento falla por motivos mecánicos: comentarios, comillas simples, claves sin comillas o una coma final en JSON. La herramienta puede corregir JSON inválido y arreglar JSON en tu navegador, pero enumera cada cambio para que nada se modifique en silencio.
 
 La reparación se ejecuta en un Web Worker, así que la página sigue respondiendo incluso con una entrada grande. Los tokens numéricos se copian como texto, lo que significa que un documento reparado conserva intactos sus enteros de 64 bits y sus decimales largos. La salida se puede copiar o descargar de inmediato.
 

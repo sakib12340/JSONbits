@@ -1,12 +1,12 @@
 ---
 locale: pt
 toolId: json-validator
-title: JSON Validator
-description: "Valide a sintaxe JSON no navegador e obtenha a linha e a coluna exatas de cada erro, com dicas em linguagem clara. Nada é enviado ou armazenado."
-summary: "Verifique se um documento é JSON válido e veja exatamente onde e por que ele falha quando não é."
+title: "Validador JSON Online: Grátis e Privado | JSON Bits"
+description: "Use nosso validador JSON para validar JSON online e verificar sintaxe JSON com linha e coluna exatas. Nada é enviado, armazenado ou compartilhado."
+summary: "O validador JSON verifica se um documento segue a gramática e mostra onde e por que ele falha."
 steps:
   - "Cole JSON no painel de entrada ou arraste um arquivo .json para a página. O botão Exemplo carrega um documento curto que você pode quebrar de propósito."
-  - "Clique em Validar ou pressione Ctrl/Cmd+Enter. A validação é uma checagem de sintaxe e termina em milissegundos, mesmo para documentos grandes."
+  - "Clique em Validar ou pressione Ctrl/Cmd+Enter. A checagem serve para verificar sintaxe JSON e termina em milissegundos, mesmo em documentos grandes."
   - "Leia o resultado. JSON válido informa a contagem de objetos, arrays, chaves e valores; JSON inválido informa a linha, a coluna e uma correção sugerida."
 example:
   caption: "Uma vírgula final é reportada na linha e na coluna em que o analisador parou."
@@ -25,7 +25,7 @@ mistakes:
   - "Quebras de linha ou tabulações literais dentro de uma string são inválidas; use as formas escapadas \\n e \\t."
   - "Dois valores lado a lado ou uma vírgula ausente entre propriedades geram um erro que aponta para o segundo valor, não para a vírgula que falta."
 faq:
-  - q: "Este é um validador de JSON Schema?"
+  - q: "Posso verificar sintaxe JSON sem enviar meus dados?"
     a: "Ainda não. Esta página verifica apenas a sintaxe JSON, que é onde a maioria dos documentos quebrados falha. Um validador de JSON Schema separado está planejado como ferramenta futura."
   - q: "A validação envia meus dados para algum lugar?"
     a: "Não. A checagem roda em um Web Worker nesta aba, e a página foi construída para não poder fazer requisições de rede enquanto uma ferramenta está aberta."
@@ -37,7 +37,7 @@ faq:
     a: "Não. Validade sintática significa apenas que o documento segue a gramática JSON. Campos obrigatórios, tipos e regras de negócio precisam de um schema ou de verificações próprias."
 ---
 
-O Validador JSON responde a uma pergunta com precisão: este documento segue a gramática JSON e, se não, onde ele quebra? Cole um documento, arraste um arquivo ou carregue o exemplo e clique em Validar. A checagem roda em um Web Worker, então até um arquivo de vários megabytes é examinado sem bloquear a rolagem ou a digitação na página.
+O validador JSON responde a uma pergunta precisa: este documento segue a gramática JSON? Você pode validar JSON online colando um texto ou soltando um arquivo, e verificar sintaxe JSON com um clique. A checagem acontece em um Web Worker, então um arquivo grande não trava a página.
 
 Para entrada válida, o resultado resume o documento: quantos objetos e arrays ele contém, quantos valores e chaves foram contados e quanto tempo a checagem levou. Para entrada inválida, o painel informa a linha e a coluna em que a análise parou, mostra os caracteres ao redor e explica a causa provável em linguagem clara, por exemplo que uma vírgula antes de uma chave de fechamento não é permitida.
 

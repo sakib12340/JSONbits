@@ -1,11 +1,11 @@
 ---
 locale: es
 toolId: ndjson-to-csv
-title: JSON Lines to CSV
-description: "Convierte registros JSON Lines en CSV con aplanado de rutas con puntos, comillas RFC 4180, fila de encabezado opcional y protección contra fórmulas."
-summary: "Transforma registros JSON delimitados por saltos de línea en un CSV listo para hojas de cálculo. Los objetos anidados se convierten en columnas con rutas con puntos, los valores se entrecomillan según RFC 4180 y las celdas que parecen fórmulas se pueden neutralizar."
+title: "JSONL a CSV online: gratis y privado | JSON Bits"
+description: "Convierte JSONL a CSV en tu navegador con columnas de rutas con puntos, comillas RFC 4180 y protección de fórmulas. También para NDJSON a CSV."
+summary: "JSONL a CSV convierte registros por línea en un CSV listo para hojas de cálculo."
 steps:
-  - "Pega o suelta un archivo JSON Lines cuyas líneas contengan objetos."
+  - "Pega o suelta un archivo JSON Lines cuyas líneas contengan objetos para convertir JSONL a CSV."
   - "Elige el delimitador y las opciones de aplanado, encabezado y protección de fórmulas."
   - "Pulsa Ejecutar y copia el CSV o descárgalo como archivo."
 example:
@@ -17,7 +17,7 @@ mistakes:
   - "Desactivar la protección de fórmulas cuando el CSV se vaya a abrir en una hoja de cálculo."
   - "Olvidar que el aplanado crea nombres de columna con puntos que quizá haya que renombrar para el sistema destino."
 faq:
-  - q: "¿Cómo se gestionan los objetos anidados?"
+  - q: "¿Cómo convierte JSONL a CSV los objetos anidados?"
     a: "Con el aplanado activado, una clave anidada se convierte en un nombre de columna con puntos como address.city, y los niveles más profundos siguen el mismo patrón. Los arrays se serializan como texto JSON en una sola celda, salvo que se cambien a una representación unida. Sin aplanado, un valor objeto se escribe como su texto JSON."
   - q: "¿Cómo se decide el entrecomillado?"
     a: "El escritor sigue RFC 4180. Un campo se envuelve entre comillas dobles cuando contiene el delimitador, una comilla, un retorno de carro, un salto de línea o espacios al principio o al final. Las comillas internas se duplican. Las líneas terminan con CRLF, que es lo que esperan las hojas de cálculo."
@@ -31,7 +31,7 @@ faq:
     a: "No. El análisis y la escritura CSV se ejecutan dentro de un Web Worker. No hay subidas, ni analíticas, ni peticiones de terceros; la política de seguridad de contenido prohíbe las conexiones salientes."
 ---
 
-CSV y JSON Lines resuelven problemas distintos. JSON Lines es excelente para las máquinas: cada línea es un valor JSON completo y los registros nuevos se pueden añadir con poco coste. CSV es excelente para las personas: hojas de cálculo, bases de datos y herramientas de informes lo abren directamente. Convertir de uno a otro es un paso frecuente en un flujo de datos, y la parte delicada es decidir cómo se convierte el JSON anidado en columnas planas.
+JSONL a CSV acerca un flujo de registros a las hojas de cálculo. Cada línea se analiza por separado y los objetos anidados se convierten en columnas con rutas con puntos. La conversión NDJSON a CSV respeta RFC 4180 y puede neutralizar celdas que parezcan fórmulas.
 
 ## Cómo funciona el aplanado
 

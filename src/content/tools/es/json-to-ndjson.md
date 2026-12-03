@@ -1,15 +1,15 @@
 ---
 locale: es
 toolId: json-to-ndjson
-title: JSON to JSON Lines
-description: "Convierte un array JSON en JSON delimitado por saltos de línea, un registro compacto por línea, listo para registros, datasets y flujos de datos."
-summary: "Divide un array JSON en un valor JSON compacto por línea. El resultado es fácil de ampliar, fácil de transmitir en flujos y aceptado por transportadores de registros y herramientas de datos que esperan JSON Lines."
+title: "JSON a JSONL online: gratis y privado | JSON Bits"
+description: "Convierte JSON a JSONL en tu navegador: un registro compacto por línea para registros y flujos. También disponible como JSON a NDJSON, sin subir datos."
+summary: "Convierte un array JSON en JSON a JSONL, con un valor compacto por línea y un registro independiente listo para flujos."
 steps:
-  - "Pega un array JSON, o suelta un archivo .json, en el panel de entrada."
+  - "Pega un array JSON, o suelta un archivo .json, en el panel de entrada para convertir JSON a JSONL."
   - "Pulsa Ejecutar. Cada elemento se convierte en una línea de JSON compacto."
   - "Copia las líneas o descárgalas como un archivo .ndjson."
 example:
-  caption: "Un array se convierte en dos registros."
+  caption: "Un array se convierte en dos registros JSON a JSONL."
   input: '[{"id":1},{"id":2}]'
   output: '{"id":1}\n{"id":2}'
 mistakes:
@@ -17,7 +17,7 @@ mistakes:
   - "Esperar sangría en la salida; cada registro es intencionadamente una línea compacta."
   - "Añadir líneas a un archivo que todavía conserva el corchete de cierre de un array de una exportación anterior."
 faq:
-  - q: "¿Por qué la entrada debe ser un array?"
+  - q: "¿Por qué necesito JSON a NDJSON en lugar de un array?"
     a: "NDJSON representa una secuencia de registros. Un array es la fuente natural porque sus elementos ya forman una secuencia ordenada. Un objeto único produciría una línea, lo cual es JSON Lines válido pero casi nunca es lo que alguien que pide esta conversión quiere, así que la herramienta explica el requisito en lugar de adivinar."
   - q: "¿Por qué cada registro está en una línea?"
     a: "La línea es el límite del registro. Si un registro se formateara con sangría en varias líneas, un lector ya no podría dividir un flujo por saltos de línea. La salida compacta es un requisito del formato, no una elección de estilo."
@@ -31,7 +31,7 @@ faq:
     a: "No. El análisis y la serialización se ejecutan dentro de un Web Worker en el navegador. No hay peticiones de terceros, ni analíticas sobre la entrada, y nada se escribe en el almacenamiento persistente."
 ---
 
-Un array JSON es un documento completo. Un archivo JSON Lines es una secuencia de documentos independientes que se guardan, por casualidad, uno por línea. La diferencia parece pequeña, pero cambia la forma de producir y consumir los datos. Puedes añadir un registro a un archivo JSON Lines escribiendo una línea más; añadirlo a un array implica editar el corchete de cierre. Los transportadores de registros y los frameworks de flujos prefieren la forma basada en líneas porque pueden empezar a leer antes de que el archivo esté terminado.
+Convertir JSON a JSONL significa pasar de un array completo a una secuencia de líneas independientes. Esta herramienta también sirve para JSON a NDJSON: cada elemento se escribe en una línea compacta, listo para registros, datasets y flujos. Los números conservan su texto original.
 
 ## Qué hace el conversor
 

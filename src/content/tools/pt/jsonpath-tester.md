@@ -1,15 +1,15 @@
 ---
 locale: pt
 toolId: jsonpath-tester
-title: JSONPath Tester
-description: 'Teste consultas JSONPath nos seus dados e veja cada correspondência com seu caminho e valor. Filtros, fatias e uniões. Roda no navegador, nada é enviado.'
-summary: Execute uma expressão JSONPath em um documento e leia cada correspondência com seu caminho e valor exatos, além do tempo e dos detalhes de truncamento.
+title: "Testador JSONPath Online: Grátis e Privado | JSON Bits"
+description: "Use o testador JSONPath para testar expressões e extrair valores de JSON com o caminho de cada correspondência. Funciona como avaliador JSONPath online."
+summary: "O testador JSONPath executa uma expressão em um documento e mostra cada correspondência com caminho e valor."
 steps:
-  - 'Cole um documento e uma expressão como $.store.books[?(@.price < 10)], ou use o exemplo para ver filtros e fatias em ação.'
+  - "Cole um documento e uma expressão como $.store.books[?(@.price < 10)], ou use o exemplo para testar o avaliador JSONPath online."
   - 'Pressione Executar ou Ctrl/Cmd+Enter. O resultado lista cada correspondência com caminho e valor, mais a contagem total e o tempo gasto.'
   - 'Copie o resultado inteiro ou baixe-o como arquivo .json, depois cole a expressão na biblioteca ou no teste que a executará.'
 example:
-  caption: 'Um filtro retorna uma correspondência, e o resultado mantém a expressão, o caminho, o valor e o tempo.'
+  caption: "Um filtro retorna uma correspondência, e o resultado mantém expressão, caminho, valor e tempo."
   input: |
     {
       "store": {
@@ -35,7 +35,7 @@ mistakes:
   - 'Supor que toda implementação de JSONPath corresponda igual. Descida recursiva, uniões e filtros diferem entre bibliotecas; confirme no destino.'
   - 'Escrever uma expressão ampla como $..* e esperar tudo de volta. As correspondências são limitadas a 2.000 e o resultado a cerca de 2 MB.'
 faq:
-  - q: 'Qual sintaxe JSONPath é suportada?'
+  - q: "Quais expressões o avaliador JSONPath online aceita?"
     a: 'A raiz $, chaves com ponto e colchetes, índices de array inclusive negativos, curingas, descida recursiva, fatias, uniões e filtros com operadores de comparação, testes de existência, negação, && e ||.'
   - q: 'Os filtros conseguem comparar strings?'
     a: 'Sim, com aspas simples ou duplas, contra strings, números, true, false e null. Um nome de membro como @.id testa existência, e ! a nega.'
@@ -47,7 +47,7 @@ faq:
     a: 'Não. A consulta roda em um Web Worker nesta aba. O documento e o resultado ficam no dispositivo, e nada é gravado no armazenamento.'
 ---
 
-JSONPath é uma pequena linguagem de consulta para JSON, o equivalente a um seletor CSS para um documento. O JSONPath Tester executa uma expressão nos seus dados e retorna um resultado estruturado em vez de uma parede de correspondências, o que torna prático verificar uma expressão antes de colocá-la em um teste, uma regra de monitoramento ou código de aplicação.
+Um testador JSONPath serve para verificar uma expressão antes de colocá-la no código. Este avaliador JSONPath online executa a consulta no documento colado e permite extrair valores de JSON com o caminho exato, o total e o tempo gasto.
 
 O subconjunto suportado cobre a sintaxe com que a maioria das bibliotecas concorda. `$` é a raiz, `.key` e `['key']` leem um membro, `[0]` e `[-1]` indexam um array, e `[*]` ou `.*` selecionam todos os filhos. A descida recursiva com `..key` ou `..*` busca em todos os níveis, fatias como `[1:4:2]` pegam um intervalo, e uniões como `[0,2]` ou `['a','b']` combinam seleções. Filtros usam `[?(@.price < 10)]` com `==`, `!=`, `<`, `<=`, `>` e `>=`, comparando contra strings, números, `true`, `false` ou `null`. Uma expressão como `[?(@.id)]` testa existência, `!` a nega, e `&&` e `||` juntam condições sem parênteses.
 

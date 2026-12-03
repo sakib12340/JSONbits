@@ -1,9 +1,9 @@
 ---
 locale: pt
 toolId: json-minifier
-title: JSON Minifier
-description: "Minifique JSON removendo espaços em branco sem alterar valores ou a precisão dos números. Veja quantos bytes você economiza e copie ou baixe o resultado."
-summary: "Remova o espaço em branco insignificante do JSON e veja exatamente quanto menor o documento fica."
+title: "Minificar JSON Online: Grátis e Privado | JSON Bits"
+description: "Minifique JSON no navegador para comprimir JSON e remover espaços do JSON sem mudar valores. Veja quantos bytes você economiza e baixe o resultado."
+summary: "Minificar JSON remove o espaço insignificante e mostra exatamente quanto menor o documento fica."
 steps:
   - "Cole ou arraste o JSON que você quer comprimir. O exemplo mostra um documento formatado com objetos e arrays aninhados."
   - "Clique em Minificar ou pressione Ctrl/Cmd+Enter. A barra de estatísticas informa o tamanho de entrada, o de saída e a porcentagem economizada."
@@ -22,7 +22,7 @@ mistakes:
   - "Remover espaço em branco dentro de uma string corromperia o valor, então o minificador remove apenas o espaço entre tokens."
   - "Reformatar depois restaura a legibilidade, mas a forma compacta é o que um servidor de produção ou bundle deve entregar."
 faq:
-  - q: "A minificação altera meus valores?"
+  - q: "Minificar JSON altera meus valores?"
     a: "Não. Apenas o espaço em branco entre tokens é removido. Strings, chaves, tokens numéricos e sua ordem ficam exatamente como escritos, incluindo inteiros grandes e decimais longos."
   - q: "Quanto espaço a minificação economiza?"
     a: "Depende da indentação. JSON formatado com dois espaços costuma encolher de 20 a 40 por cento, enquanto entradas já compactas economizam pouco ou nada."
@@ -34,7 +34,7 @@ faq:
     a: "Documentos muito grandes podem esgotar a memória da aba. O aviso permite decidir antes de iniciar uma execução que pode levar alguns segundos."
 ---
 
-O Minificador JSON remove o espaço em branco que torna o JSON legível mas custa bytes: indentação, quebras de linha e espaços ao redor da pontuação. Ele analisa o documento com segurança e o emite novamente sem esses caracteres, então o resultado é um JSON equivalente byte a byte que qualquer analisador lê da mesma forma.
+Minificar JSON significa remover a indentação, as quebras de linha e os espaços ao redor da pontuação. Esta ferramenta serve para comprimir JSON sem alterar strings nem números: os tokens numéricos permanecem como texto, então 9007199254740993 não é arredondado.
 
 O tratamento de números é deliberado. Em vez de analisar em números JavaScript e serializá-los de novo, o minificador mantém os tokens numéricos como texto, então `9007199254740993` não vira `9007199254740992` e `4.999999999999999` mantém cada dígito. Strings nunca são tocadas: o espaço dentro de um valor sobrevive, enquanto o espaço entre tokens não.
 

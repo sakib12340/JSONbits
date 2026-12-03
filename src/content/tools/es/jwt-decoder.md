@@ -1,11 +1,11 @@
 ---
 locale: es
 toolId: jwt-decoder
-title: JWT Decoder
-description: "Decodifica cabeceras y cargas útiles de JWT en local, lee los claims y sus caducidades, y descubre por qué esta herramienta nunca verifica la firma."
-summary: "Un decodificador de JWT divide un JSON Web Token en su cabecera y su carga útil, decodifica ambos segmentos en base64url y muestra los claims en formato legible. Todo ocurre en tu navegador: el token nunca se sube, se almacena ni se añade a la URL."
+title: "Decodificar JWT online: gratis y privado | JSON Bits"
+description: "Decodificar JWT en tu navegador para leer token JWT y ver claims de JWT con caducidad legible. Un decodificador JWT online que nunca verifica la firma."
+summary: "Decodificar JWT muestra cabecera y carga útil en texto legible, sin comprobar la firma."
 steps:
-  - "Pega un JWT en el panel de entrada. Se aceptan tanto un prefijo 'Bearer ' inicial como los saltos de línea."
+  - "Pega un JWT en el panel de entrada para decodificar JWT. Se aceptan tanto un prefijo Bearer inicial como los saltos de línea."
   - "Pulsa Decodificar. El worker divide el token, decodifica en base64url la cabecera y la carga útil, y analiza ambos objetos JSON."
   - "Lee la tabla de claims para la caducidad, el emisor, el sujeto y el algoritmo, y usa Copiar o Descargar para obtener el JSON decodificado."
 example:
@@ -17,7 +17,7 @@ mistakes:
   - "Pegar un token cifrado de cinco partes (JWE); esos no se pueden decodificar sin una clave de descifrado."
   - "Suponer que el claim exp siempre está presente; los tokens pueden omitirlo o usar otro claim para la duración."
 faq:
-  - q: "¿Esta herramienta verifica la firma del JWT?"
+  - q: "¿Este decodificador JWT online verifica la firma?"
     a: "No. Decodificar consiste en leer la cabecera y la carga útil codificadas en base64url y analizar el JSON que contienen. Verificar una firma requiere la clave del emisor y una comprobación criptográfica, y esta herramienta deliberadamente no hace ninguna de las dos cosas. Te avisará cuando la cabecera indique alg como none o cuando falte el segmento de firma."
   - q: "¿Mi token se sube o se almacena en algún lugar?"
     a: "No. El token se decodifica dentro de un Web Worker en tu navegador. La página no hace peticiones de red mientras usas la herramienta, el token no se escribe en localStorage ni en IndexedDB y nunca se coloca en la barra de direcciones. Al cerrar la pestaña se descarta."
@@ -31,7 +31,7 @@ faq:
     a: "Son claims de la cabecera. La cabecera describe cómo se codifica el token y qué clave lo firmó. Claims como iss, sub, aud, exp, iat y nbf pertenecen a la carga útil. La tabla de claims los agrupa para que distingas ambos conjuntos de un vistazo."
 ---
 
-Un JSON Web Token son tres cadenas separadas por puntos: una cabecera, una carga útil y una firma. Las dos primeras son objetos JSON codificados con base64url, un alfabeto base64 seguro para incluir en una URL. Decodificar consiste en invertir esa codificación y leer el JSON. Es una operación de visualización, no una comprobación de seguridad, y mantener separadas ambas ideas es la principal razón para usar un decodificador dedicado.
+Decodificar JWT consiste en invertir la codificación base64url de la cabecera y la carga útil. Este decodificador JWT online te deja leer token JWT y revisar claims de JWT como emisor, sujeto y caducidad. No verifica la firma: mostrar un token no prueba que sea válido.
 
 ## Qué muestra el decodificador
 

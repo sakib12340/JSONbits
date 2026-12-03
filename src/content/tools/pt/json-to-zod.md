@@ -1,15 +1,15 @@
 ---
 locale: pt
 toolId: json-to-zod
-title: JSON to Zod
-description: "Gere esquemas Zod v4 a partir de uma amostra JSON com campos opcionais e anuláveis, objetos estritos e um tipo TypeScript inferido pronto para usar."
-summary: "Converta um exemplo JSON em um arquivo de esquema Zod v4. O gerador reutiliza a mesma árvore de inferência da ferramenta TypeScript, emite helpers modernos de formato e pode adicionar objetos estritos e exports de tipo z.infer."
+title: "JSON para Zod Online: Grátis e Privado | JSON Bits"
+description: "Converta JSON para Zod no navegador e gere esquema Zod a partir de JSON com campos opcionais e tipos inferidos. Copie o arquivo TypeScript pronto."
+summary: "JSON para Zod gera um esquema Zod v4 a partir de uma amostra, com tipos inferidos e campos opcionais."
 steps:
-  - "Cole uma amostra JSON representativa no painel de entrada."
+  - "Cole uma amostra JSON representativa no painel de entrada para converter JSON para Zod."
   - "Defina um nome para o esquema e escolha se quer exportar a constante, o tipo z.infer, campos opcionais e objetos estritos."
   - "Pressione Gerar, depois copie ou baixe o arquivo TypeScript e importe-o no seu projeto."
 example:
-  caption: "Um objeto de exemplo e o esquema Zod gerado a partir dele."
+  caption: "Um objeto de exemplo e o esquema JSON para Zod gerado a partir dele."
   input: '{ "id": 7, "email": "ada@example.com", "active": true }'
   output: 'import { z } from "zod";\n\nexport const Root = z.object({\n  id: z.number(),\n  email: z.email(),\n  active: z.boolean(),\n});\n\nexport type Root = z.infer<typeof Root>;'
 mistakes:
@@ -17,7 +17,7 @@ mistakes:
   - "Esquecer que um objeto estrito rejeita chaves desconhecidas, enquanto um z.object comum as remove por padrão."
   - "Usar validadores de string encadeados do Zod 3 quando o código gerado usa os helpers de nível superior do Zod 4."
 faq:
-  - q: "Qual versão do Zod o código gerado usa?"
+  - q: "Qual versão do Zod o JSON para Zod gera?"
     a: "Ele usa o Zod 4. Formatos de string são emitidos como helpers de nível superior como z.email(), z.uuid(), z.url(), z.ipv4(), z.iso.date() e z.iso.datetime(), que é a sintaxe atual documentada. No Zod 3 essas checagens eram métodos encadeados em z.string()."
   - q: "Como campos opcionais e anuláveis são detectados?"
     a: "O gerador examina todos os objetos de um array. Uma chave ausente em alguns elementos é marcada como opcional, e uma chave cujo valor é null em algum lugar é envolvida em z.nullable(). Essas checagens podem ser desativadas se você quiser uma base mais estrita."
@@ -31,7 +31,7 @@ faq:
     a: "Não. A geração roda em um Web Worker no seu navegador. Não há upload, nem análises sobre a entrada, nem armazenamento persistente, nem parâmetro de URL contendo a amostra."
 ---
 
-O Zod valida dados em runtime e também pode fornecer os tipos estáticos que você usa em tempo de compilação. Isso o torna uma boa escolha para dados que cruzam uma fronteira: uma resposta de API, o envio de um formulário ou um arquivo de configuração. A parte tediosa é escrever a primeira versão do esquema, o que geralmente significa ler um exemplo e traduzir cada campo à mão. Esta ferramenta faz essa tradução a partir de uma amostra que você cola.
+JSON para Zod transforma uma amostra em um esquema de validação que também fornece tipos TypeScript. Você pode gerar esquema Zod a partir de JSON com campos opcionais, valores anuláveis e objetos estritos, e levar o arquivo ao seu projeto sem enviar a amostra.
 
 ## Como a geração funciona
 

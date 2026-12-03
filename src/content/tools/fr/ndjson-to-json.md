@@ -1,15 +1,15 @@
 ---
 locale: fr
 toolId: ndjson-to-json
-title: JSON Lines to JSON
-description: Convertissez des JSON Lines en tableau JSON en ignorant les lignes invalides ou en vous arrêtant au premier problème, avec formatage et contrôle des vides.
-summary: Rassemblez des enregistrements JSON délimités par des retours à la ligne en un seul tableau. Choisissez comment traiter les lignes invalides et vides, et formatez chaque enregistrement si vous le souhaitez, sans altérer les nombres.
+title: "JSONL vers JSON en ligne : gratuit et privé | JSON Bits"
+description: "Convertissez JSONL vers JSON dans le navigateur en réunissant les lignes en tableau. Utilisez NDJSON vers JSON avec options pour lignes invalides et vides."
+summary: "JSONL vers JSON rassemble des enregistrements par ligne dans un seul tableau modifiable."
 steps:
-  - Collez des JSON Lines dans le volet d’entrée ou déposez un fichier .ndjson / .jsonl.
+  - "Collez des JSON Lines dans le volet d’entrée ou déposez un fichier .ndjson / .jsonl pour convertir JSONL vers JSON."
   - Choisissez d’ignorer les lignes invalides, de supprimer les lignes vides et de formater chaque enregistrement.
   - Appuyez sur Exécuter, puis copiez le tableau JSON obtenu ou téléchargez-le.
 example:
-  caption: Deux lignes deviennent un seul tableau.
+  caption: "Deux lignes deviennent un seul tableau JSONL vers JSON."
   input: "{\"id\":1}\\n{\"id\":2}"
   output: "[{\"id\":1},{\"id\":2}]"
 mistakes:
@@ -17,7 +17,7 @@ mistakes:
   - Formater un jeu de données énorme alors qu’un tableau compact se téléchargerait bien plus vite.
   - Oublier que les lignes vides sont conservées sauf si l’option Supprimer les lignes vides est activée.
 faq:
-  - q: Que produit exactement cet outil ?
+  - q: "Que fait JSONL vers JSON des lignes invalides ?"
     a: Un seul tableau JSON dont les éléments sont les valeurs de chaque ligne non vide, dans l’ordre. Si une ligne contient un objet ou un nombre, cette valeur exacte devient l’élément correspondant. L’outil n’invente pas de clés et n’enveloppe pas les enregistrements, sauf si vous activez le formatage.
   - q: Que se passe-t-il pour les lignes invalides ?
     a: Par défaut, l’exécution s’arrête à la première ligne fautive et en indique le numéro, la colonne et une piste. Activez Ignorer les lignes invalides pour continuer ; ces enregistrements sont alors omis de la sortie. Utilisez d’abord le validateur JSON Lines si vous voulez un inventaire complet des erreurs.
@@ -31,7 +31,7 @@ faq:
     a: Non. La lecture, la conversion et le formatage se déroulent tous dans votre navigateur. Aucune requête réseau pendant l’utilisation de l’outil, et aucune donnée n’est stockée de façon persistante.
 ---
 
-JSON Lines est pratique pour les producteurs et les traitements en flux, mais la plupart des outils JSON attendent un tableau ou un objet unique. Convertir entre les deux formes est souvent la première étape avant d’analyser des données, de les importer dans une base de données ou de les transmettre à un formateur. Cet outil rassemble les lignes en un tableau tout en vous laissant la maîtrise des parties désagréables : enregistrements cassés, lignes vides et taille de la sortie.
+JSONL vers JSON rassemble des enregistrements indépendants dans un tableau que d’autres outils peuvent lire. La conversion NDJSON vers JSON respecte l’ordre des lignes, garde les nombres comme texte et vous laisse choisir quoi faire des lignes cassées ou vides.
 
 ## Le modèle de conversion
 

@@ -1,11 +1,11 @@
 ---
 locale: de
 toolId: jsonpath-tester
-title: JSONPath Tester
-description: "Teste JSONPath-Abfragen mit deinem JSON und sieh jeden Treffer mit Pfad und Wert. Filter, Slices und Unions. Läuft im Browser, nichts wird hochgeladen."
-summary: "Führe einen JSONPath-Ausdruck gegen ein Dokument aus und lies jeden Treffer mit seinem genauen Pfad und Wert, inklusive Laufzeit und Hinweisen zur Kürzung."
+title: "JSONPath Tester online: kostenlos & privat | JSON Bits"
+description: "Mit dem JSONPath Tester Ausdrücke testen und Werte aus JSON extrahieren – mit Pfad, Trefferzahl und Laufzeit. Alles lokal im Browser und ohne Upload."
+summary: "Der JSONPath Tester führt einen JSONPath-Ausdruck aus und zeigt jeden Treffer mit genauem Pfad und Wert."
 steps:
-  - "Füge ein Dokument und einen Ausdruck wie $.store.books[?(@.price < 10)] ein, oder nutze das Beispiel, um Filter und Slices zu sehen."
+  - "Füge ein Dokument und einen Ausdruck ein, um einen JSONPath-Ausdruck zu testen. Das Beispiel zeigt Filter und Slices."
   - "Klicke auf Ausführen oder drücke Ctrl/Cmd+Enter. Das Ergebnis listet jeden Treffer mit Pfad und Wert, plus Gesamtzahl und benötigter Zeit."
   - "Kopiere das ganze Ergebnis oder lade es als .json-Datei herunter und füge den Ausdruck in deiner Bibliothek oder deinem Test ein."
 example:
@@ -35,7 +35,7 @@ mistakes:
   - "Annehmen, dass jede JSONPath-Implementierung gleich funktioniert. Rekursiver Abstieg, Unions und Filter unterscheiden sich je nach Bibliothek – prüfe im Zielsystem."
   - "Einen breiten Ausdruck wie $..* schreiben und alles zurückerwarten. Treffer sind auf 2.000 und das Ergebnis auf rund 2 MB begrenzt."
 faq:
-  - q: "Welche JSONPath-Syntax wird unterstützt?"
+  - q: "Welche Ausdrücke kann ich im JSONPath Tester ausführen?"
     a: "Das Wurzelzeichen $, Punkt- und Klammerschlüssel, Array-Indizes einschließlich negativer, Platzhalter, rekursiver Abstieg, Slices, Unions sowie Filter mit Vergleichsoperatoren, Existenzprüfung, !, && und ||."
   - q: "Können Filter Zeichenketten vergleichen?"
     a: "Ja, mit einfachen oder doppelten Anführungszeichen, gegen Strings, Zahlen, true, false und null. Ein bloßer Membername wie @.id prüft die Existenz, und ! negiert diese Prüfung."
@@ -47,7 +47,7 @@ faq:
     a: "Nein. Die Abfrage läuft in einem Web Worker in diesem Tab. Dokument und Ergebnis bleiben auf dem Gerät, und es wird nichts in einen dauerhaften Speicher geschrieben."
 ---
 
-JSONPath ist eine kleine Abfragesprache für JSON, das Äquivalent zu einem CSS-Selektor für ein Dokument. Der JSONPath Tester führt einen Ausdruck gegen deine Daten aus und liefert ein strukturiertes Ergebnis statt einer unübersichtlichen Liste von Treffern. Das ist praktisch, wenn du eine Abfrage prüfen willst, bevor sie in einen Test, eine Überwachungsregel oder Anwendungscode wandert. Statt nur Werte zu sehen, bekommst du zu jedem Treffer den exakten Pfad, mit dem du ihn im Dokument wiederfindest.
+Ein JSONPath Tester hilft, einen Ausdruck zu prüfen, bevor er im Code landet. Du kannst einen JSONPath-Ausdruck testen und Werte aus JSON extrahieren – inklusive Pfad, Gesamtzahl und benötigter Zeit. Die Ausführung läuft lokal in deinem Browser.
 
 Die unterstützte Teilmenge umfasst die Syntax, auf die sich die meisten Bibliotheken einigen. `$` ist die Wurzel, `.key` und `['key']` lesen eine Eigenschaft, `[0]` und `[-1]` adressieren ein Array-Element, und `[*]` oder `.*` wählen alle Kinder aus. Rekursiver Abstieg mit `..key` oder `..*` durchsucht jede Ebene, Slices wie `[1:4:2]` entnehmen einen Bereich, und Unions wie `[0,2]` oder `['a','b']` fassen mehrere Auswahlen zusammen. Filter arbeiten mit `[?(@.price < 10)]` sowie `==`, `!=`, `<`, `<=`, `>` und `>=` und vergleichen dabei Zeichenketten, Zahlen, `true`, `false` oder `null`. Ein Ausdruck wie `[?(@.id)]` prüft die Existenz, `!` negiert sie, und `&&` sowie `||` verknüpfen Bedingungen ohne Klammern.
 

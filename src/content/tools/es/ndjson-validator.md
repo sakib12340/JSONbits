@@ -1,11 +1,11 @@
 ---
 locale: es
 toolId: ndjson-validator
-title: JSON Lines Validator
-description: "Valida archivos JSON Lines línea a línea con números de línea exactos, recuento de líneas en blanco y una lista limitada de errores a los que saltar."
-summary: "Comprueba cada línea de un archivo JSON Lines o NDJSON por separado. El validador informa de números de línea exactos, distingue las líneas en blanco de las no válidas y te permite saltar directamente al primer registro defectuoso."
+title: "Validador JSONL online: gratis y privado | JSON Bits"
+description: "Usa nuestro validador JSONL para validar NDJSON línea a línea con números exactos y errores a los que saltar. También sirve para validar JSON Lines."
+summary: "El validador JSONL comprueba cada línea de un archivo NDJSON por separado y señala la línea exacta de cada error con un recuento claro."
 steps:
-  - "Pega tus datos JSON Lines o suelta un archivo .ndjson / .jsonl en la página."
+  - "Pega tus datos JSON Lines o suelta un archivo .ndjson / .jsonl en la página para usar el validador JSONL."
   - "Elige si deseas detenerte en el primer error y pulsa Validar."
   - "Lee el resumen y la lista de errores; pulsa cualquier error para saltar a esa línea de la entrada."
 example:
@@ -19,7 +19,7 @@ mistakes:
 faq:
   - q: "¿Qué es un archivo JSON Lines?"
     a: "Es un archivo de texto en el que cada línea es un valor JSON completo e independiente. No hay un array que lo envuelva ni comas entre registros. Eso permite añadir un registro nuevo sin reescribir el archivo y que los lectores lo procesen línea a línea."
-  - q: "¿En qué se diferencia la validación de un validador JSON normal?"
+  - q: "¿En qué se diferencia el validador JSONL de un validador JSON?"
     a: "Un validador normal analiza un documento. Aquí cada línea es su propio documento, así que la herramienta informa del número de línea de cada problema y cuenta por separado las líneas válidas, no válidas y en blanco. Un registro roto no inutiliza el resto del archivo."
   - q: "¿Por qué la lista de errores está limitada?"
     a: "Un archivo grande y roto puede contener miles de errores. Renderizarlos todos congelaría la página, así que la herramienta conserva los primeros mil e informa del total real. La lista está virtualizada: solo existen en el documento las filas visibles en pantalla."
@@ -29,7 +29,7 @@ faq:
     a: "Termina el análisis en cuanto encuentra una línea defectuosa. Resulta útil cuando vas corrigiendo un archivo de un problema en otro y no quieres esperar a que se recorra por completo una entrada muy grande."
 ---
 
-JSON Lines, también llamado NDJSON, almacena un valor JSON por línea. El formato es deliberadamente pequeño: sin array envolvente, sin comas y sin reglas de sangría compartidas. Esa simplicidad lo hace muy popular para registros, flujos de eventos y grandes conjuntos de datos, porque un productor puede añadir una línea y un consumidor puede leer una línea sin cargar el archivo entero. La contrapartida es que una línea mal formada no produce un único error de archivo como ocurriría con un documento JSON normal. Cada línea ha de comprobarse por separado.
+Un validador JSONL comprueba cada línea como un documento independiente. Puedes validar NDJSON o validar JSON Lines y obtener el número de línea exacto de cada error, con recuentos separados de líneas válidas, no válidas y en blanco. Un registro roto no inutiliza el resto del archivo.
 
 ## Qué informa este validador
 

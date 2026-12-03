@@ -1,11 +1,11 @@
 ---
 locale: de
 toolId: ndjson-validator
-title: JSON Lines Validator
-description: "Validiere JSON-Lines-Dateien Zeile für Zeile mit genauen Zeilennummern, Leerzeilen-Zählung und einer begrenzten Fehlerliste zum direkten Springen."
-summary: "Prüfe jede Zeile einer JSON-Lines- oder NDJSON-Datei einzeln. Der Validator meldet exakte Zeilennummern, trennt Leerzeilen von ungültigen und lässt dich direkt zum ersten fehlerhaften Datensatz springen."
+title: "JSONL Validator online: kostenlos & privat | JSON Bits"
+description: "Mit dem JSONL Validator NDJSON validieren – Zeile für Zeile mit genauen Zeilennummern und Fehlern, zu denen du springen kannst. Auch JSON Lines prüfen."
+summary: "Der JSONL Validator prüft jede Zeile einer NDJSON-Datei einzeln und nennt die genaue Zeile jedes Fehlers."
 steps:
-  - "Füge deine JSON-Lines-Daten ein oder ziehe eine .ndjson- bzw. .jsonl-Datei auf die Seite."
+  - "Füge deine JSON-Lines-Daten ein oder ziehe eine .ndjson-Datei auf die Seite, um den JSONL Validator zu nutzen."
   - "Entscheide, ob beim ersten Fehler gestoppt werden soll, und klicke dann auf Validieren."
   - "Lies die Zusammenfassung und die Fehlerliste; klicke auf einen Fehler, um in der Eingabe zu dieser Zeile zu springen."
 example:
@@ -17,7 +17,7 @@ mistakes:
   - "Vergessen, dass ein abschließender Zeilenumbruch normal ist und keinen zusätzlichen Datensatz erzeugt."
   - "Annehmen, der erste Fehler sei der einzige; schalte Stopp beim ersten Fehler aus, um eine begrenzte Gesamtschau zu sehen."
 faq:
-  - q: "Was ist eine JSON-Lines-Datei?"
+  - q: "Worin unterscheidet sich der JSONL Validator von einem JSON-Validator?"
     a: "Es ist eine Textdatei, in der jede Zeile ein vollständiger, unabhängiger JSON-Wert ist. Es gibt kein umschließendes Array und keine Kommas zwischen Datensätzen. Dadurch lässt sich ein neuer Datensatz anhängen, ohne die Datei neu zu schreiben, und Leser können sie Zeile für Zeile verarbeiten."
   - q: "Wie unterscheidet sich die Prüfung von einem normalen JSON-Validator?"
     a: "Ein normaler Validator parst ein Dokument. Hier ist jede Zeile ein eigenes Dokument, daher meldet das Tool für jedes Problem eine Zeilennummer und zählt gültige, ungültige und leere Zeilen getrennt. Ein einzelner defekter Datensatz macht den Rest der Datei nicht unbrauchbar."
@@ -29,7 +29,7 @@ faq:
     a: "Die Prüfung endet, sobald eine schlechte Zeile gefunden ist. Das ist nützlich, wenn du eine Datei Problem für Problem behebst und nicht auf einen vollständigen Durchlauf einer sehr großen Eingabe warten willst."
 ---
 
-JSON Lines, auch NDJSON genannt, speichert einen JSON-Wert pro Zeile. Das Format ist bewusst schlank: kein umschließendes Array, keine Kommas und keine gemeinsamen Einrückungsregeln. Diese Einfachheit macht es zur beliebten Wahl für Protokolle, Ereignisströme und große Datensätze, denn ein Produzent kann eine Zeile anhängen und ein Konsument kann eine Zeile lesen, ohne die ganze Datei zu laden. Der Preis dafür ist, dass eine einzelne fehlerhafte Zeile keinen einzigen Fehler auf Dateiebene erzeugt, wie es bei einem normalen JSON-Dokument der Fall wäre. Jede Zeile muss für sich geprüft werden.
+Ein JSONL Validator prüft jede Zeile als eigenes Dokument. Du kannst NDJSON validieren oder JSON Lines prüfen und erhältst exakte Zeilennummern sowie getrennte Zählungen für gültige, ungültige und leere Zeilen. Eine defekte Zeile macht den Rest der Datei nicht unbrauchbar.
 
 ## Was dieser Validator meldet
 

@@ -1,15 +1,15 @@
 ---
 locale: fr
 toolId: json-to-ndjson
-title: JSON to JSON Lines
-description: Transformez un tableau JSON en JSON délimité par des retours à la ligne, un enregistrement compact par ligne, prêt pour les journaux et les pipelines.
-summary: Séparez un tableau JSON en une valeur JSON compacte par ligne. Le résultat est facile à compléter, facile à diffuser en flux, et accepté par les outils de journaux et de données qui attendent du JSON Lines.
+title: "JSON vers JSONL en ligne : gratuit et privé | JSON Bits"
+description: "Convertissez JSON vers JSONL dans le navigateur : un enregistrement compact par ligne pour les journaux et les flux. Également JSON vers NDJSON."
+summary: "Convertir JSON vers JSONL produit une valeur JSON compacte par ligne, prête pour les flux et les outils de journaux."
 steps:
-  - Collez un tableau JSON, ou déposez un fichier .json, dans le volet d’entrée.
+  - "Collez un tableau JSON, ou déposez un fichier .json, dans le volet d’entrée pour convertir JSON vers JSONL."
   - Appuyez sur Exécuter. Chaque élément devient une ligne de JSON compact.
   - Copiez les lignes ou téléchargez-les sous forme de fichier .ndjson.
 example:
-  caption: Un tableau devient deux enregistrements.
+  caption: "Un tableau devient deux enregistrements JSON vers JSONL."
   input: "[{\"id\":1},{\"id\":2}]"
   output: "{\"id\":1}\\n{\"id\":2}"
 mistakes:
@@ -17,7 +17,7 @@ mistakes:
   - Attendre une indentation dans la sortie ; chaque enregistrement est volontairement une ligne compacte.
   - Ajouter des lignes à un fichier qui conserve encore le crochet fermant d’un export précédent.
 faq:
-  - q: Pourquoi l’entrée doit-elle être un tableau ?
+  - q: "Pourquoi utiliser JSON vers NDJSON plutôt qu’un tableau ?"
     a: "NDJSON représente une séquence d’enregistrements. Un tableau est la source naturelle, car ses éléments forment déjà une séquence ordonnée. Un objet unique produirait une ligne, ce qui est du JSON Lines légal mais presque jamais ce que l’on attend de cette conversion : l’outil explique donc la règle au lieu de deviner."
   - q: Pourquoi chaque enregistrement est-il sur une seule ligne ?
     a: La ligne est la frontière de l’enregistrement. Si un enregistrement était formaté sur plusieurs lignes, un lecteur ne pourrait plus découper un flux sur les retours à la ligne. Une sortie compacte est une exigence du format, pas un choix esthétique.
@@ -31,7 +31,7 @@ faq:
     a: Non. L’analyse et la sérialisation s’exécutent dans un Web Worker du navigateur. Il n’y a aucune requête tiers, aucune analyse du contenu et rien n’est écrit dans le stockage persistant.
 ---
 
-Un tableau JSON est un document complet. Un fichier JSON Lines est une suite de documents indépendants qui se trouvent stockés un par ligne. La différence paraît faible, mais elle change la façon dont les données sont produites et consommées. Vous pouvez ajouter un enregistrement à un fichier JSON Lines en écrivant une ligne de plus ; l’ajouter à un tableau suppose de modifier le crochet fermant. Les outils de journaux et les frameworks de streaming préfèrent la forme lignée, car ils peuvent commencer à lire avant que le fichier soit terminé.
+Convertir JSON vers JSONL revient à passer d’un tableau complet à une suite de lignes indépendantes. L’outil propose aussi JSON vers NDJSON : chaque élément devient une ligne compacte, prête pour les journaux, les jeux de données et les flux. Les nombres gardent leur texte d’origine.
 
 ## Ce que fait le convertisseur
 

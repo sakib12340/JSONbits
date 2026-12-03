@@ -1,11 +1,11 @@
 ---
 locale: pt
 toolId: json-diff
-title: JSON Diff
-description: "Compare dois documentos JSON no navegador e veja cada valor adicionado, removido ou alterado em uma lista plana filtrável por caminho. Sem upload."
-summary: "Compare dois documentos JSON estruturalmente e revise as diferenças como uma lista legível de caminhos, não como duas paredes de texto."
+title: "Comparar JSON Online: Grátis e Privado | JSON Bits"
+description: "Compare JSON com um comparador JSON online que mostra a diferença entre dois JSON por caminho. Sem upload e com filtros por tipo de mudança."
+summary: "Comparar JSON por estrutura e revisar as diferenças entre dois JSON como uma lista de caminhos."
 steps:
-  - "Cole o documento original à esquerda e o alterado à direita, ou abra cada um a partir de um arquivo."
+  - "Cole o documento original à esquerda e o alterado à direita para comparar JSON. Você também pode abrir cada um a partir de um arquivo."
   - "Clique em Comparar ou pressione Ctrl/Cmd+Enter. Documentos idênticos são informados na hora; caso contrário, cada diferença é listada com seu caminho."
   - "Filtre por adicionado, removido ou alterado, copie um caminho ou ative Ignorar a ordem dos arrays quando os mesmos itens foram reordenados."
 example:
@@ -21,7 +21,7 @@ mistakes:
   - "Usar Ignorar a ordem dos arrays quando as posições são importantes. Itens reordenados passam a ser tratados como os mesmos valores."
   - "Comparar documentos que não podem ser analisados. Corrija a sintaxe primeiro; a mensagem de erro informa a linha e a coluna."
 faq:
-  - q: "A comparação é textual ou estrutural?"
+  - q: "Quais diferenças entre dois JSON o comparador mostra?"
     a: "Estrutural. Os dois documentos são analisados e comparados por caminho, então indentação, espaço em branco e ordem das chaves nunca aparecem como diferença."
   - q: "O que Ignorar a ordem dos arrays faz?"
     a: "Ele compara itens de array por valor em vez de posição, então mover um item dentro de uma lista não é reportado como remoção e adição."
@@ -33,7 +33,7 @@ faq:
     a: "Sim. As linhas alteradas mostram o valor anterior e o atual lado a lado, e as linhas adicionadas ou removidas mostram o valor que apareceu ou desapareceu."
 ---
 
-A ferramenta JSON Diff compara dois documentos por estrutura, não por texto. As duas entradas são analisadas em um Web Worker, percorridas juntas e reduzidas a uma lista plana de caminhos com um tipo: adicionado, removido ou alterado. Como a comparação acontece depois da análise, reformatar um arquivo, reordenar chaves ou mudar a indentação nunca produz uma diferença falsa.
+Comparar JSON significa olhar a estrutura, não o texto. Este comparador JSON online analisa os dois documentos e reduz a diferença entre dois JSON a uma lista de caminhos com tipo: adicionado, removido ou alterado. Reordenar chaves ou mudar a indentação não cria mudanças falsas.
 
 Cada linha carrega o JSONPath da mudança, o valor antigo e o novo valor quando ambos existem. Os filtros reduzem a lista a um tipo de mudança, e um caminho pode ser copiado para um relatório de bug ou um teste. A opção Ignorar a ordem dos arrays compara itens de lista por valor em vez de posição, que é o que você quer quando uma API devolve a mesma coleção em outra ordem.
 

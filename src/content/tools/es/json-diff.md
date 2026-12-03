@@ -1,11 +1,11 @@
 ---
 locale: es
 toolId: json-diff
-title: JSON Diff
-description: "Compara dos documentos JSON en tu navegador y consulta cada valor añadido, eliminado o cambiado en una lista filtrable por ruta. Sin subir nada."
-summary: "Compara dos documentos JSON por estructura y revisa las diferencias como una lista legible de rutas en lugar de dos muros de texto."
+title: "Comparar JSON online: gratis y privado | JSON Bits"
+description: "Comparar JSON con un comparador JSON online que muestra diferencias entre dos JSON por ruta. Sin subir archivos y con filtros por tipo de cambio."
+summary: "Comparar JSON por estructura y revisar las diferencias entre dos JSON como una lista de rutas."
 steps:
-  - "Pega el documento original a la izquierda y el documento modificado a la derecha, o abre cada uno desde un archivo."
+  - "Pega el documento original a la izquierda y el documento modificado a la derecha para comparar JSON. También puedes abrir cada uno desde un archivo."
   - "Pulsa Comparar o Ctrl/Cmd+Enter. Si los documentos son idénticos lo indica de inmediato; si no, cada diferencia aparece con su ruta."
   - "Filtra por añadido, eliminado o cambiado, copia una ruta o activa Ignorar el orden de los arrays cuando los mismos elementos se hayan reordenado."
 example:
@@ -21,7 +21,7 @@ mistakes:
   - "Usar Ignorar el orden de los arrays cuando las posiciones son significativas. Los elementos reordenados se tratan entonces como los mismos valores."
   - "Comparar documentos que no se pueden analizar. Corrige primero la sintaxis; el error indica la línea y la columna."
 faq:
-  - q: "¿La comparación es textual o estructural?"
+  - q: "¿Qué diferencias entre dos JSON muestra la herramienta?"
     a: "Estructural. Ambos documentos se analizan y se comparan por ruta, así que la sangría, los espacios y el orden de las claves nunca aparecen como diferencias."
   - q: "¿Qué hace Ignorar el orden de los arrays?"
     a: "Empareja los elementos del array por valor en lugar de por posición, de modo que mover un elemento dentro de una lista no se informa como una eliminación y una adición."
@@ -33,7 +33,7 @@ faq:
     a: "Sí. Las filas cambiadas muestran el valor anterior y el actual uno al lado del otro, y las filas añadidas o eliminadas muestran el valor que apareció o desapareció."
 ---
 
-La herramienta JSON Diff compara dos documentos por estructura, no por texto. Ambas entradas se analizan en un Web Worker, se recorren juntas y se reducen a una lista plana de rutas con un tipo: añadido, eliminado o cambiado. Como la comparación ocurre después del análisis, reformatear un archivo, reordenar claves o cambiar la sangría nunca produce una diferencia falsa.
+Comparar JSON significa mirar la estructura, no el texto. Este comparador JSON online analiza ambos documentos y reduce las diferencias entre dos JSON a una lista de rutas con tipo: añadido, eliminado o cambiado. Reordenar claves o cambiar la sangría no crea falsos cambios.
 
 Cada fila lleva la ruta JSONPath del cambio, el valor anterior y el nuevo valor cuando existen ambos. Los filtros reducen la lista a un solo tipo de cambio, y una ruta se puede copiar para un informe de error o una prueba. La opción Ignorar el orden de los arrays empareja los elementos por valor en lugar de por posición, que es lo que quieres cuando una API devuelve la misma colección en otro orden.
 

@@ -1,12 +1,12 @@
 ---
 locale: pt
 toolId: json-to-json-schema
-title: JSON to JSON Schema
-description: "Inferir um JSON Schema a partir de uma amostra com formatos e enums detectados, opções de draft e título, e depois validar seu JSON com ele."
-summary: "Transforme um documento de exemplo em um JSON Schema que você pode editar e reutilizar. O gerador infere tipos, chaves obrigatórias, esquemas de itens, formatos comuns de string e enums de baixa cardinalidade, tudo no seu navegador."
+title: "Gerar JSON Schema a partir de JSON | JSON Bits"
+description: "Gerar JSON Schema a partir de JSON no navegador com um gerador de esquema JSON que detecta tipos e formatos. Valide a amostra depois, sem enviar nada."
+summary: "Um gerador de esquema JSON cria um schema a partir de um documento de exemplo que você pode editar."
 steps:
   - "Cole uma amostra JSON representativa no painel de entrada."
-  - "Escolha um draft, ative a detecção de formatos ou enums e pressione Gerar."
+  - "Escolha um draft e ative a detecção de formatos no gerador de esquema JSON, depois pressione Gerar."
   - "Copie ou baixe o esquema, ou pressione Validar com este esquema para testá-lo com a mesma amostra."
 example:
   caption: "Uma amostra pequena e o esquema inferido a partir dela."
@@ -17,7 +17,7 @@ mistakes:
   - "Tratar um formato detectado como garantia: anotações de JSON Schema descrevem intenção, e validadores só as aplicam quando configurados para isso."
   - "Usar um validador draft-07 com um esquema 2020-12 sem ajustar a URI $schema e as palavras-chave."
 faq:
-  - q: "Como o gerador decide quais chaves são obrigatórias?"
+  - q: "O que o gerador de esquema JSON detecta?"
     a: "Para um único objeto, ele marca todas as chaves da amostra como obrigatórias. Ao mesclar os objetos dentro de um array, uma chave só é obrigatória quando aparece em todos os elementos. Isso corresponde ao caso comum em que uma coleção de registros compartilha uma forma estável com alguns campos opcionais."
   - q: "O que acontece quando o mesmo campo tem tipos diferentes?"
     a: "A propriedade mesclada recebe um array de tipos, por exemplo [\"string\", \"null\"]. Isso é JSON Schema válido e é a forma usual de descrever um campo que às vezes está ausente como null."
@@ -31,7 +31,7 @@ faq:
     a: "É um ponto de partida, não uma especificação. A inferência só vê os valores que você colou. Adicione descrições, restrições e exemplos você mesmo, e alimente-o com vários documentos representativos antes de confiar nele em um pipeline."
 ---
 
-Um JSON Schema é um documento que descreve outro documento: quais propriedades existem, que tipos elas contêm, quais são obrigatórias e quais valores são permitidos. Escrever um à mão é demorado, e o primeiro rascunho geralmente vem de um exemplo de todo modo. Esta ferramenta inverte a ordem. Cole um documento JSON representativo e ela produz um esquema que você pode editar, compartilhar ou entregar a um validador.
+Gerar JSON Schema a partir de JSON à mão demora, e o primeiro rascunho geralmente vem de um exemplo. Este gerador de esquema JSON lê uma amostra e emite tipos, chaves obrigatórias e formatos, para que você valide o resultado na hora. Tudo acontece no navegador.
 
 ## O que a inferência cobre
 

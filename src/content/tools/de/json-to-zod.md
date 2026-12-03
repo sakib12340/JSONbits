@@ -1,15 +1,15 @@
 ---
 locale: de
 toolId: json-to-zod
-title: JSON to Zod
-description: "Erzeuge Zod-v4-Schemas aus einem JSON-Beispiel mit optionalen und nullable Feldern, strengen Objekten und einem exportierten TypeScript-Typ."
-summary: "Wandle ein JSON-Beispiel in eine Zod-v4-Schemadatei um. Der Generator nutzt denselben Ableitungsbaum wie das TypeScript-Tool, gibt moderne Format-Helfer aus und kann strenge Objekte sowie z.infer-Typexporte ergänzen."
+title: "JSON zu Zod online: kostenlos & privat | JSON Bits"
+description: "JSON zu Zod im Browser umwandeln und ein Zod-Schema aus JSON generieren – mit optionalen Feldern, strengen Objekten und exportiertem TypeScript-Typ."
+summary: "JSON zu Zod erzeugt aus einem Beispiel ein Zod-v4-Schema mit abgeleiteten Typen und optionalen Feldern."
 steps:
-  - "Füge ein möglichst repräsentatives JSON-Beispiel in den Eingabebereich ein."
+  - "Füge ein repräsentatives JSON-Beispiel ein, um JSON zu Zod zu konvertieren. Lege anschließend den Schemanamen fest."
   - "Lege einen Schemanamen fest und entscheide, ob Konstante, z.infer-Typ, optionale Felder und strenge Objekte exportiert werden."
   - "Klicke auf Generieren, kopiere oder lade die TypeScript-Datei herunter und importiere sie in dein Projekt."
 example:
-  caption: "Ein Beispielobjekt und das daraus erzeugte Zod-Schema."
+  caption: "Ein Beispielobjekt und das daraus erzeugte JSON zu Zod-Schema."
   input: '{ "id": 7, "email": "ada@example.com", "active": true }'
   output: 'import { z } from "zod";\n\nexport const Root = z.object({\n  id: z.number(),\n  email: z.email(),\n  active: z.boolean(),\n});\n\nexport type Root = z.infer<typeof Root>;'
 mistakes:
@@ -17,7 +17,7 @@ mistakes:
   - "Vergessen, dass ein strenges Objekt unbekannte Schlüssel ablehnt, während ein einfaches z.object sie standardmäßig entfernt."
   - "Verkettete String-Validierer im Zod-3-Stil verwenden, obwohl der erzeugte Code auf die top-level Helfer von Zod 4 abzielt."
 faq:
-  - q: "Auf welche Zod-Version zielt der erzeugte Code?"
+  - q: "Welche Zod-Version erzeugt JSON zu Zod?"
     a: "Auf Zod 4. String-Formate werden als top-level Helfer wie z.email(), z.uuid(), z.url(), z.ipv4(), z.iso.date() und z.iso.datetime() ausgegeben, also in der aktuell dokumentierten Syntax. In Zod 3 waren diese Prüfungen verkettete Methoden auf z.string()."
   - q: "Wie werden optionale und nullable Felder erkannt?"
     a: "Der Generator betrachtet jedes Objekt in einem Array. Ein Schlüssel, der in manchen Elementen fehlt, wird als optional markiert; ein Schlüssel, dessen Wert irgendwo null ist, wird in z.nullable() gehüllt. Diese Prüfungen lassen sich abschalten, wenn du eine strengere Basis willst."
@@ -31,7 +31,7 @@ faq:
     a: "Nein. Die Generierung läuft in einem Web Worker in deinem Browser. Es gibt keinen Upload, keine Analysen des Eingabewerts, keine dauerhafte Speicherung und keinen Abfrageparameter, der das Beispiel enthält."
 ---
 
-Zod validiert Daten zur Laufzeit und kann zugleich die statischen Typen liefern, die du beim Kompilieren verwendest. Das passt gut zu Daten, die eine Grenze überqueren: eine API-Antwort, eine Formulareingabe oder eine Konfigurationsdatei. Der mühsame Teil ist das Schreiben der ersten Schemaversion, und das bedeutet meist, ein Beispiel zu lesen und jedes Feld von Hand zu übersetzen. Dieses Tool übernimmt genau diese Übersetzung aus einem Beispiel, das du einfügst.
+JSON zu Zod wandelt ein Beispiel in ein Laufzeit-Schema um, das zugleich TypeScript-Typen liefert. Du kannst ein Zod-Schema aus JSON generieren, optionale und nullable Felder sowie strenge Objekte wählen und die Datei direkt in dein Projekt übernehmen.
 
 ## So funktioniert die Generierung
 

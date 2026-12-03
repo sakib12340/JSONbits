@@ -12,7 +12,7 @@ import JwtShell from '../components/tool/JwtShell.astro';
 import NdjsonShell from '../components/tool/NdjsonShell.astro';
 import ToolArticle from '../components/tool/ToolArticle.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
-import type { Locale } from '../i18n/config';
+import { defaultLocale, type Locale } from '../i18n/config';
 import type { ToolDef } from '../tools/types';
 import { t } from '../i18n/t';
 import { getToolCopy, getToolLocales } from '../lib/content';
@@ -31,7 +31,10 @@ const translatedLocales = await getToolLocales(tool.id);
 const isFallback = copy.data.locale !== locale;
 const hub = hubByCategory(tool.category);
 
-const title = t(locale, 'tool.metaTitle', { tool: tool.name });
+const hasLocalizedCopy = locale !== defaultLocale && copy.data.locale === locale;
+const title = hasLocalizedCopy
+  ? copy.data.title
+  : t(locale, 'tool.metaTitle', { tool: tool.name });
 const description = copy.data.description;
 const url = localeUrl(locale, `/${tool.slug}`);
 

@@ -1,11 +1,11 @@
 ---
 locale: pt
 toolId: ndjson-to-csv
-title: JSON Lines to CSV
-description: "Converta JSON Lines em CSV com achatamento de caminhos pontuados, aspas RFC 4180, linha de cabeçalho opcional e proteção contra fórmulas de planilha."
-summary: "Transforme registros JSON delimitados por quebra de linha em um CSV pronto para planilhas. Objetos aninhados viram colunas com caminho pontuado, valores recebem aspas conforme RFC 4180, e células que parecem fórmulas podem ser neutralizadas."
+title: "JSONL para CSV Online: Grátis e Privado | JSON Bits"
+description: "Converta JSONL para CSV no navegador com colunas de caminho pontuado, aspas RFC 4180 e proteção contra fórmulas. Também para NDJSON para CSV, sem upload."
+summary: "JSONL para CSV transforma registros por linha em um CSV pronto para planilhas, com colunas e cabeçalho."
 steps:
-  - "Cole ou solte um arquivo JSON Lines cujas linhas contenham objetos."
+  - "Cole ou solte um arquivo JSON Lines cujas linhas contenham objetos para converter JSONL para CSV."
   - "Escolha o delimitador, o achatamento, o cabeçalho e as opções de proteção contra fórmulas."
   - "Pressione Executar, depois copie ou baixe o arquivo CSV."
 example:
@@ -17,7 +17,7 @@ mistakes:
   - "Desativar a proteção contra fórmulas quando o CSV será aberto em uma planilha."
   - "Esquecer que o achatamento cria nomes de coluna com pontos que podem precisar de renomeação no sistema de destino."
 faq:
-  - q: "Como objetos aninhados são tratados?"
+  - q: "Como JSONL para CSV trata objetos aninhados?"
     a: "Com o achatamento ativado, uma chave aninhada se torna um nome de coluna pontuado como address.city. Arrays são serializados como texto JSON em uma célula, a menos que sejam convertidos em uma representação unida. Sem achatamento, um valor objeto é escrito como seu texto JSON."
   - q: "Como as aspas são decididas?"
     a: "O escritor segue a RFC 4180. Um campo recebe aspas duplas quando contém o delimitador, uma aspas, um retorno de carro, uma quebra de linha ou espaços no início ou no fim. Aspas internas são duplicadas. As linhas terminam com CRLF, o que planilhas esperam."
@@ -31,7 +31,7 @@ faq:
     a: "Não. A análise e a escrita CSV rodam dentro de um Web Worker. Não há uploads, nem análises, nem requisições de terceiros; a política de segurança de conteúdo proíbe conexões externas."
 ---
 
-CSV e JSON Lines resolvem problemas diferentes. JSON Lines é excelente para máquinas: cada linha é um valor JSON completo, e novos registros podem ser anexados a baixo custo. CSV é excelente para pessoas: planilhas, bancos de dados e ferramentas de relatório o abrem diretamente. Converter de um para o outro é uma etapa frequente em um fluxo de dados, e a parte complicada é decidir como JSON aninhado se transforma em colunas planas.
+JSONL para CSV aproxima um fluxo de registros das planilhas. Cada linha é analisada separadamente e os objetos aninhados viram colunas com caminho pontuado. A conversão NDJSON para CSV segue a RFC 4180 e pode neutralizar células que parecem fórmulas.
 
 ## Como o achatamento funciona
 

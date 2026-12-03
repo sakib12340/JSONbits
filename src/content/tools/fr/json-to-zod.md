@@ -1,15 +1,15 @@
 ---
 locale: fr
 toolId: json-to-zod
-title: JSON to Zod
-description: Générez des schémas Zod v4 à partir d’un exemple JSON, avec champs facultatifs ou nullables, objets stricts et export d’un type TypeScript inféré.
-summary: Convertissez un exemple JSON en fichier de schéma Zod v4. Le générateur réutilise le même arbre d’inférence que l’outil TypeScript, produit les helpers de format modernes et peut ajouter des objets stricts et des exports de type z.infer.
+title: "JSON vers Zod en ligne : gratuit et privé | JSON Bits"
+description: "Convertissez JSON vers Zod dans le navigateur et générez un schéma Zod depuis JSON avec champs facultatifs et types inférés. Copiez le fichier TypeScript."
+summary: "JSON vers Zod produit un schéma Zod v4 à partir d’un exemple, avec les types inférés et les champs facultatifs."
 steps:
-  - Collez un exemple JSON représentatif dans le volet d’entrée.
+  - "Collez un exemple JSON représentatif dans le volet d’entrée pour convertir JSON vers Zod."
   - Définissez un nom de schéma et choisissez d’exporter la constante, le type z.infer, les champs facultatifs et les objets stricts.
   - Appuyez sur Générer, puis copiez ou téléchargez le fichier TypeScript et importez-le dans votre projet.
 example:
-  caption: Un objet d’exemple et le schéma Zod généré à partir de celui-ci.
+  caption: "Un objet d’exemple et le schéma JSON vers Zod généré à partir de celui-ci."
   input: "{ \"id\": 7, \"email\": \"ada@example.com\", \"active\": true }"
   output: "import { z } from \"zod\";\\n\\nexport const Root = z.object({\\n  id: z.number(),\\n  email: z.email(),\\n  active: z.boolean(),\\n});\\n\\nexport type Root = z.infer<typeof Root>;"
 mistakes:
@@ -17,7 +17,7 @@ mistakes:
   - Oublier qu’un objet strict rejette les clés inconnues alors qu’un z.object simple les retire par défaut.
   - Utiliser des validateurs de chaîne chaînés de style Zod 3 alors que le code généré vise les helpers de premier niveau de Zod 4.
 faq:
-  - q: Quelle version de Zod le code généré vise-t-il ?
+  - q: "Quelle version de Zod le JSON vers Zod génère-t-il ?"
     a: Il vise Zod 4. Les formats de chaîne sont produits comme des helpers de premier niveau tels que z.email(), z.uuid(), z.url(), z.ipv4(), z.iso.date() et z.iso.datetime(), qui correspondent à la syntaxe actuelle documentée. En Zod 3, ces contrôles étaient des méthodes chaînées sur z.string().
   - q: Comment détecte-t-on les champs facultatifs et nullables ?
     a: Le générateur examine chaque objet d’un tableau. Une clé absente de certains éléments est marquée facultative, et une clé dont la valeur est null quelque part est enveloppée dans z.nullable(). Ces contrôles peuvent être désactivés si vous voulez une base plus stricte.
@@ -31,7 +31,7 @@ faq:
     a: Non. La génération s’exécute dans un Web Worker de votre navigateur. Il n’y a aucun envoi, aucune analyse du contenu, aucun stockage persistant et aucun paramètre d’URL contenant l’exemple.
 ---
 
-Zod valide les données à l’exécution et fournit aussi les types statiques utilisés à la compilation. C’est donc un bon choix pour les données qui franchissent une frontière : réponse d’API, soumission de formulaire ou fichier de configuration. La partie fastidieuse consiste à écrire la première version du schéma, généralement en lisant un exemple et en traduisant chaque champ à la main. Cet outil effectue cette traduction à partir d’un exemple que vous collez.
+JSON vers Zod transforme un exemple en schéma de validation qui fournit aussi des types TypeScript. Vous pouvez générer un schéma Zod depuis JSON avec des champs facultatifs, des valeurs nullables et des objets stricts, puis importer le fichier dans votre projet sans envoyer l’exemple.
 
 ## Comment fonctionne la génération
 

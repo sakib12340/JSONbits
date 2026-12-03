@@ -1,15 +1,15 @@
 ---
 locale: fr
 toolId: jwt-decoder
-title: JWT Decoder
-description: Décodez en local les en-têtes et charges utiles JWT, lisez les claims et les échéances en clair, et comprenez pourquoi la signature n’est jamais vérifiée.
-summary: "Un décodeur JWT sépare un JSON Web Token en en-tête et charge utile, décode les deux segments en base64url et affiche les claims en clair. Tout se passe dans votre navigateur : le jeton n’est ni envoyé, ni stocké, ni ajouté à l’URL."
+title: "Décoder JWT en ligne : gratuit et privé | JSON Bits"
+description: "Décoder JWT dans le navigateur pour lire un jeton JWT et voir les claims JWT avec leur échéance. Un décodeur JWT en ligne qui ne vérifie pas la signature."
+summary: "Décoder JWT affiche l’en-tête et la charge utile en texte lisible, sans vérifier la signature."
 steps:
-  - Collez un JWT dans le volet d’entrée. Un préfixe « Bearer » et les retours à la ligne sont acceptés.
+  - "Collez un JWT dans le volet d’entrée pour décoder JWT. Un préfixe « Bearer » et les retours à la ligne sont acceptés."
   - Appuyez sur Décoder. Le worker sépare le jeton, décode l’en-tête et la charge utile en base64url, puis analyse les deux objets JSON.
   - "Lisez le tableau des claims : expiration, émetteur, sujet et algorithme. Utilisez Copier ou Télécharger pour le JSON décodé."
 example:
-  caption: Un jeton décodé avec une date d’expiration, un émetteur et un sujet.
+  caption: "Un jeton décodé avec une date d’expiration, un émetteur et un sujet."
   input: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2V4YW1wbGUuY29tIiwic3ViIjoiYWRhIiwiZXhwIjoxODkzNDU2MDAwfQ.signature
   output: |-
     {
@@ -25,7 +25,7 @@ mistakes:
   - "Coller un jeton chiffré à cinq parties (JWE) : ils ne peuvent pas être décodés sans clé de déchiffrement."
   - Supposer que le claim exp est toujours présent ; un jeton peut l’omettre ou utiliser un autre claim pour sa durée de vie.
 faq:
-  - q: Cet outil vérifie-t-il la signature JWT ?
+  - q: "Ce décodeur JWT en ligne vérifie-t-il la signature ?"
     a: Non. Décoder lit les segments encodés en base64url et analyse le JSON qu’ils contiennent. Vérifier une signature demande la clé de l’émetteur et un contrôle cryptographique, que cet outil refuse volontairement de faire. Il vous avertit quand l’en-tête indique alg à none ou quand le segment de signature est absent.
   - q: Mon jeton est-il envoyé ou stocké quelque part ?
     a: Non. Le jeton est décodé dans un Web Worker de votre navigateur. La page n’effectue aucune requête réseau pendant que vous utilisez l’outil, le jeton n’est écrit ni dans localStorage ni dans IndexedDB, et il n’est jamais placé dans la barre d’adresse. Fermer l’onglet le supprime.
@@ -39,7 +39,7 @@ faq:
     a: Ce sont des claims d’en-tête. L’en-tête décrit la façon dont le jeton est encodé et quelle clé l’a signé. Les claims comme iss, sub, aud, exp, iat et nbf appartiennent à la charge utile. Le tableau des claims les regroupe pour que vous distinguiez les deux ensembles d’un coup d’œil.
 ---
 
-Un JSON Web Token est trois chaînes séparées par des points : un en-tête, une charge utile et une signature. Les deux premières sont des objets JSON encodés en base64url, un alphabet base64 que l’on peut placer sans risque dans une URL. Décoder consiste à inverser cet encodage et à lire le JSON. C’est une opération d’affichage, pas un contrôle de sécurité, et garder ces deux idées distinctes est la première raison d’utiliser un décodeur dédié.
+Décoder JWT consiste à inverser l’encodage base64url de l’en-tête et de la charge utile. Ce décodeur JWT en ligne vous laisse lire un jeton JWT et consulter les claims JWT comme l’émetteur, le sujet et l’expiration. Il ne vérifie pas la signature : afficher un jeton ne prouve pas qu’il est valide.
 
 ## Ce que le décodeur affiche
 

@@ -1,15 +1,15 @@
 ---
 locale: de
 toolId: json-diff
-title: JSON Diff
-description: "Zwei JSON-Dokumente im Browser vergleichen und jede hinzugefügte, entfernte oder geänderte Stelle als filterbare Liste mit Pfaden sehen. Ohne Upload."
-summary: "Vergleiche zwei JSON-Dokumente strukturell und prüfe die Unterschiede als lesbare Liste von Pfaden statt als zwei Textwände."
+title: "JSON vergleichen online: kostenlos & privat | JSON Bits"
+description: "JSON vergleichen mit einem JSON Diff online: Unterschiede zwischen zwei JSON-Dateien als filterbare Liste mit Pfaden. Ohne Upload und ohne Speicherung."
+summary: "JSON vergleichen bedeutet, zwei Dokumente strukturell zu prüfen und Unterschiede als Pfadliste zu lesen."
 steps:
-  - "Füge das ursprüngliche Dokument links und das geänderte rechts ein oder öffne beide aus einer Datei."
+  - "Füge das ursprüngliche Dokument links und das geänderte rechts ein, um JSON zu vergleichen. Du kannst beide auch aus Dateien öffnen."
   - "Klicke auf Vergleichen oder drücke Ctrl/Cmd+Enter. Identische Dokumente werden sofort gemeldet; andernfalls wird jede Abweichung mit ihrem Pfad aufgelistet."
   - "Filtere nach hinzugefügt, entfernt oder geändert, kopiere einen Pfad oder aktiviere Array-Reihenfolge ignorieren, wenn dieselben Elemente nur umsortiert wurden."
 example:
-  caption: "Ein struktureller Diff meldet den Pfad und beide Werte für jede Änderung."
+  caption: "Ein struktureller Diff nennt Pfad und beide Werte für jede Änderung."
   input: |
     Original: { "name": "JSON Bits", "version": 1 }
     Geändert: { "name": "JSON Bits", "version": 2, "private": true }
@@ -21,7 +21,7 @@ mistakes:
   - "Array-Reihenfolge ignorieren, obwohl Positionen wichtig sind. Umsortierte Listenelemente gelten dann als dieselben Werte."
   - "Dokumente vergleichen, die nicht geparst werden können. Korrigiere zuerst die Syntax; die Fehlermeldung nennt Zeile und Spalte."
 faq:
-  - q: "Ist der Vergleich textuell oder strukturell?"
+  - q: "Welche Unterschiede zwischen zwei JSON-Dateien zeigt der Diff?"
     a: "Strukturell. Beide Dokumente werden geparst und nach Pfad verglichen, sodass Einrückung, Leerraum und Schlüsselreihenfolge nie als Unterschied erscheinen."
   - q: "Was bewirkt Array-Reihenfolge ignorieren?"
     a: "Es gleicht Array-Elemente nach Wert statt nach Position ab, sodass das Verschieben eines Elements innerhalb einer Liste nicht als Entfernung und Hinzufügung gemeldet wird."
@@ -33,7 +33,7 @@ faq:
     a: "Ja. Geänderte Zeilen zeigen den vorherigen und den aktuellen Wert nebeneinander, hinzugefügte oder entfernte Zeilen zeigen den Wert, der erschienen oder verschwunden ist."
 ---
 
-Das JSON Diff Tool vergleicht zwei Dokumente nach Struktur, nicht nach Text. Beide Eingaben werden in einem Web Worker geparst, gemeinsam durchlaufen und zu einer flachen Liste von Pfaden mit einem Typ reduziert: hinzugefügt, entfernt oder geändert. Weil der Vergleich nach dem Parsen stattfindet, erzeugt das Neuformatieren einer Datei, das Umsortieren von Schlüsseln oder eine andere Einrückung nie einen falschen Unterschied.
+JSON vergleichen heißt, die Struktur anzusehen, nicht den Text. Dieser JSON Diff online parst beide Dokumente und zeigt die Unterschiede zwischen zwei JSON-Dateien als Liste mit Pfaden und Typ: hinzugefügt, entfernt oder geändert. Neu formatierte Dateien erzeugen keine falschen Abweichungen.
 
 Jede Zeile enthält den JSONPath der Änderung, den alten Wert und, sofern vorhanden, den neuen Wert. Filter grenzen die Liste auf eine Art von Änderung ein, und ein Pfad lässt sich für einen Fehlerbericht oder einen Test kopieren. Die Option „Array-Reihenfolge ignorieren“ gleicht Listenelemente nach Wert statt nach Position ab – genau richtig, wenn eine API dieselbe Sammlung in anderer Reihenfolge zurückgibt.
 

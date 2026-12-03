@@ -1,15 +1,15 @@
 ---
 locale: de
 toolId: json-to-ndjson
-title: JSON to JSON Lines
-description: "Verwandle ein JSON-Array auf oberster Ebene in zeilengetrenntes JSON – ein kompakter Datensatz pro Zeile, bereit für Logs und Datenpipelines."
-summary: "Zerlege ein JSON-Array in einen kompakten JSON-Wert pro Zeile. Das Ergebnis lässt sich leicht anhängen und streamen und wird von Log-Shipper- und Daten-Tools akzeptiert, die JSON Lines erwarten."
+title: "JSON zu JSONL online: kostenlos & privat | JSON Bits"
+description: "JSON zu JSONL im Browser konvertieren – ein kompakter Datensatz pro Zeile für Logs und Pipelines. Auch JSON zu NDJSON möglich, ganz ohne Upload."
+summary: "JSON zu JSONL zerlegt ein Array in einen kompakten JSON-Wert pro Zeile, bereit für Logs und Datenflüsse."
 steps:
-  - "Füge ein JSON-Array ein oder ziehe eine .json-Datei in den Eingabebereich."
+  - "Füge ein JSON-Array ein, um JSON zu JSONL zu konvertieren, oder ziehe eine .json-Datei in den Eingabebereich."
   - "Klicke auf Ausführen. Jedes Element wird zu einer Zeile kompakten JSON."
   - "Kopiere die Zeilen oder lade sie als .ndjson-Datei herunter."
 example:
-  caption: "Ein Array wird zu zwei Datensätzen."
+  caption: "Ein Array wird zu zwei Datensätzen JSON zu JSONL."
   input: '[{"id":1},{"id":2}]'
   output: '{"id":1}\n{"id":2}'
 mistakes:
@@ -17,7 +17,7 @@ mistakes:
   - "Einrückung in der Ausgabe erwarten; jeder Datensatz ist absichtlich eine einzelne kompakte Zeile."
   - "Zeilen an eine Datei anhängen, die von einem früheren Export noch die schließende Array-Klammer enthält."
 faq:
-  - q: "Warum muss die Eingabe ein Array sein?"
+  - q: "Warum JSON zu NDJSON statt eines Arrays verwenden?"
     a: "NDJSON stellt eine Folge von Datensätzen dar. Ein Array ist die natürliche Quelle, weil seine Elemente bereits eine geordnete Folge bilden. Ein einzelnes Objekt ergäbe eine Zeile, was zwar gültiges JSON Lines ist, aber fast nie dem entspricht, wer auch immer diese Konvertierung anfordert. Das Tool erklärt die Voraussetzung statt zu raten."
   - q: "Warum steht jeder Datensatz auf einer eigenen Zeile?"
     a: "Die Zeile ist die Grenze des Datensatzes. Würde man einen Datensatz über mehrere Zeilen hübsch drucken, könnte ein Leser einen Strom nicht mehr an Zeilenumbrüchen trennen. Kompakte Ausgabe ist eine Anforderung des Formats, keine Stilentscheidung."
@@ -31,7 +31,7 @@ faq:
     a: "Nein. Parsing und Serialisierung laufen in einem Web Worker im Browser. Es gibt keine Anfragen an Drittanbieter, keine Analysen der Eingabe und nichts wird dauerhaft gespeichert."
 ---
 
-Ein JSON-Array ist ein vollständiges Dokument. Eine JSON-Lines-Datei ist eine Folge unabhängiger Dokumente, die zufällig eines pro Zeile gespeichert sind. Der Unterschied klingt klein, verändert aber, wie Daten erzeugt und konsumiert werden. Du kannst an eine JSON-Lines-Datei einen Datensatz anhängen, indem du eine weitere Zeile schreibst; bei einem Array bedeutet Anhängen, die schließende Klammer zu bearbeiten. Log-Shipper und Streaming-Frameworks bevorzugen die zeilenbasierte Form, weil sie mit dem Lesen beginnen können, bevor die Datei fertig ist.
+JSON zu JSONL zu konvertieren bedeutet, aus einem vollständigen Array eine Folge unabhängiger Zeilen zu machen. Dasselbe Tool beherrscht JSON zu NDJSON: Jedes Element wird als kompakte Zeile geschrieben, bereit für Logs, Datensätze und Streaming. Zahlen behalten ihren ursprünglichen Text.
 
 ## Was der Konverter tut
 
